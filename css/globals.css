@@ -1,0 +1,5507 @@
+/*
+ * Modified by Church Writings (churchwritings.com) from Sefaria's CSS, February 2024 to December 2026.
+ * Original: https://github.com/Sefaria/Sefaria-Project
+ * Licensed under the GNU GPL, version 3. See LICENSE.
+ */
+body {
+  padding: 0;
+  margin: 0;
+  -webkit-text-size-adjust: 100%;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+*::selection {
+  background-color: #d2dcff;
+}
+body.dark {
+  background-color: var(--black-bg, #333331);
+}
+/* Dark mode variable overrides */
+body.dark {
+  --verse-selected-bg: rgba(59, 130, 246, 0.18);
+  --verse-highlighted-bg: rgba(250, 204, 21, 0.25);
+}
+body:not(.user-is-tabbing) *:focus {
+  outline: none;
+}
+a,
+a:hover {
+  color: inherit;
+}
+@font-face {
+  /*Mixed Hebrew - English serif text*/
+  font-family: 'HebrewInEnglish Serif Font';
+  src: url('/static/fonts/Taamey-Frank/TaameyFrankCLM-Medium.ttf'), local(Georgia), local(serif);
+  unicode-range: U+0590-05FF, U+25CC;
+}
+@font-face {
+  /*Mixed Hebrew - English serif text*/
+  font-family: 'HebrewInEnglish Serif Font';
+  src: url('/static/fonts/Taamey-Frank/TaameyFrankCLM-Bold.ttf'), local(Georgia), local(serif);
+  font-weight: bold;
+  unicode-range: U+0590-05FF, U+25CC;
+}
+@font-face {
+  /*Mixed Hebrew - English serif text*/
+  font-family: 'HebrewInEnglish Serif Font';
+  src:
+    url('/static/fonts/Taamey-Frank/TaameyFrankCLM-MediumOblique.ttf'), local(Georgia), local(serif);
+  font-style: italic;
+  unicode-range: U+0590-05FF, U+25CC;
+}
+@font-face {
+  /*Mixed Hebrew - English serif text*/
+  font-family: 'HebrewInEnglish Serif Font';
+  src:
+    url('/static/fonts/Taamey-Frank/TaameyFrankCLM-BoldOblique.ttf'), local(Georgia), local(serif);
+  font-weight: bold;
+  font-style: italic;
+  unicode-range: U+0590-05FF, U+25CC;
+}
+@font-face {
+  /*Mixed English - Hebrew serif text*/
+  font-family: 'EnglishInHebrew Serif Font';
+  src: url('https://use.typekit.net/af/2011b6/00000000000000003b9b00c1/27/l?primer=7fa3915bdafdf03041871920a205bef951d72bf64dd4c4460fb992e3ecc3a862&fvd=n4&v=3');
+  font-weight: normal;
+  unicode-range: U+0041-007A;
+}
+@font-face {
+  /*Mixed English - Hebrew serif text*/
+  font-family: 'EnglishInHebrew Serif Font';
+  src: url('https://use.typekit.net/af/af619f/00000000000000003b9b00c5/27/l?primer=7fa3915bdafdf03041871920a205bef951d72bf64dd4c4460fb992e3ecc3a862&fvd=n7&v=3');
+  font-weight: bold;
+  unicode-range: U+0041-007A;
+}
+@font-face {
+  /*Mixed English - Hebrew serif text*/
+  font-family: 'EnglishInHebrew Serif Font';
+  src: url('https://use.typekit.net/af/5cace6/00000000000000003b9b00c2/27/l?primer=7fa3915bdafdf03041871920a205bef951d72bf64dd4c4460fb992e3ecc3a862&fvd=i4&v=3');
+  font-style: italic;
+  unicode-range: U+0041-007A;
+}
+@font-face {
+  /*Mixed English - Hebrew serif text*/
+  font-family: 'EnglishInHebrew Serif Font';
+  src: url('https://use.typekit.net/af/6c275f/00000000000000003b9b00c6/27/l?primer=7fa3915bdafdf03041871920a205bef951d72bf64dd4c4460fb992e3ecc3a862&fvd=i7&v=3');
+  font-style: italic;
+  font-weight: bold;
+  unicode-range: U+0041-007A;
+}
+@font-face {
+  font-family: 'Noto Color Emoji';
+  src: url('/static/fonts/NotoColorEmoji.ttf');
+  unicode-range: U+1F1E6-1F1FF;
+}
+@font-face {
+  font-family: 'Meltho';
+  src: url('/static/fonts/SyrCOMBatnan.otf');
+  unicode-range: U+0700-074F;
+}
+@font-face {
+  /*Greek*/
+  font-family: 'Cardo';
+  src: url('/static/fonts/Cardo-Regular.ttf');
+  unicode-range:
+    U+0300-036F, U+0370-03FF, U+1D00-1D7F, U+1DBF, U+1F00-1FFF, U+2126, U+AB65, U+10140-1018F,
+    U+101A0, U+1D200-1D24F;
+}
+:root {
+  /* font stacks */
+  --english-sans-serif-font-family: var(--font-roboto), 'Helvetica Neue', 'Helvetica', sans-serif;
+  --hebrew-sans-serif-font-family: var(--font-heebo), var(--font-roboto), sans-serif;
+
+  --english-serif-font-family:
+    'Cardo', 'Meltho', 'HebrewInEnglish Serif Font', 'adobe-garamond-pro', var(--font-crimson-text),
+    Georgia, 'Times New Roman', serif, var(--font-noto-sans-samaritan);
+  --hebrew-serif-font-family:
+    'Noto Color Emoji', 'EnglishInHebrew Serif Font', 'Cardo', 'Taamey Frank', 'adobe-garamond-pro',
+    var(--font-crimson-text), 'Times New Roman', serif;
+
+  --serif-h1-font-size: 48px;
+  --serif-h2-font-size: 30px;
+  --serif-h3-font-size: 24px;
+  --serif-body-font-size: 14px;
+  --serif-small-font-size: 14px;
+
+  --sans-serif-h1-font-size: 40px;
+  --sans-serif-h2-font-size: 30px;
+  --sans-serif-h3-font-size: 22px;
+  --sans-serif-body-font-size: 16px;
+  --sans-serif-small-font-size: 14px;
+
+  /* colors */
+  --inline-link-blue: #4871bf;
+  --churchwritings-blue: #18345d;
+  --highlight-blue: #ddeeff;
+  --highlight-blue-light: #f0f7ff;
+  --beit-midrash-grey: #333333;
+  --dark-grey: #666666;
+  --medium-grey: #999999;
+  --light-grey: #cccccc;
+  --lighter-grey: #ededec;
+  --lightest-grey: #fbfbfa;
+  --commentary-blue: #4b71b7;
+  --essay-links-green: #3b5849;
+  --tanakh-teal: #004e5f;
+  --mishnah-blue: #5a99b7;
+  --talmud-gold: #ccb479;
+  --midrash-green: #5d956f;
+  --halakhah-red: #802f3e;
+  --kabbalah-purple: #594176;
+  --liturgy-rose: #ab4e66;
+  --philosophy-purple: #7f85a9;
+  --taanitic-green: #00827f;
+  --chasidut-green: #97b386;
+  --mussar-purple: #7c416f;
+  --responsa-red: #cb6158;
+  --apocrypha-pink: #c6a7b4;
+  --modern-works-blue: #b8d4d3;
+  --grammar-green: #b2b272;
+  --reference-orange: #d4896c;
+  --miscelaneous-green: #3b5849;
+  --selected-option: #000000;
+  --select-blue: #0b71e7;
+  /* Reader verse highlight variables */
+  --verse-selected-bg: #f5faff; /* light blue for selected verse */
+  --verse-highlighted-bg: #fffacd; /* light yellow for highlighted verse */
+}
+/* Font Family */
+body,
+.sans-serif {
+  --english-font: var(--english-sans-serif-font-family);
+  --hebrew-font: var(--hebrew-sans-serif-font-family);
+  --is-serif: initial; /* false */
+}
+.serif {
+  --english-font: var(--english-serif-font-family);
+  --hebrew-font: var(--hebrew-serif-font-family);
+  --is-serif: ; /* true */
+}
+body,
+.en,
+.int-en {
+  --is-hebrew: initial; /* false */
+}
+.he {
+  unicode-bidi: plaintext;
+  --is-hebrew: ; /* true */
+}
+
+* {
+  --hebrew-font-conditional: var(--is-hebrew) var(--hebrew-font);
+  font-family: var(--hebrew-font-conditional, var(--english-font));
+}
+
+.he {
+  font-size: 100%;
+}
+/*
+Legacy Style Guide Font Hierarchy -- the below should be refactored away in favor of the above
+*/
+.chapterText .int-en {
+  font-family: 'adobe-garamond-pro', var(--font-crimson-text), Georgia, serif;
+  font-size: 18px;
+  font-weight: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #333;
+}
+.chapterText.lowercase .int-en {
+  text-transform: none;
+}
+.contentText .int-en,
+.contentText .en,
+.contentText.en {
+  font-family: 'adobe-garamond-pro', var(--font-crimson-text), Georgia, serif;
+  font-size: 18px;
+  font-weight: normal;
+  color: #000;
+}
+.contentText .he,
+.contentText.he {
+  font-family: 'Taamey Frank', 'Times New Roman', serif;
+  font-size: 18px;
+  font-weight: normal;
+  color: #000;
+}
+.italics {
+  font-style: italic;
+}
+/* end Legacy Style Guide */
+#s2 {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+}
+#readerAppWrap {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+.readerApp {
+  display: flex;
+  flex: 1;
+  position: relative;
+}
+.noselect {
+  user-select: none;
+}
+input.noselect {
+  -webkit-user-select: auto; /* Safari/Opera -- required for Safari to allow inputs to be accessible. See http://caniuse.com/#feat=user-select-none "Known Issues" for details  TODO Check back to see if bug is fixed in future version */
+}
+.interface-english #panelWrapBox,
+.readerApp.interface-english .readerPanel {
+  direction: ltr;
+}
+#panelWrapBox {
+  position: absolute;
+  height: calc(100% - 60px);
+  box-sizing: border-box;
+}
+.multiPanel #panelWrapBox {
+  top: 60px;
+}
+.headerInner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: white;
+  z-index: 1001;
+  box-sizing: border-box;
+  padding: 0 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.headerInner.boxShadow {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+/* Body-scoped dark mode for header background */
+body.dark .headerInner {
+  background-color: var(--black-bg, #333331);
+}
+.header .home,
+.header .menuButton,
+.header .readerNavMenuSearchButton {
+  cursor: pointer;
+}
+.header .menuButton,
+.header .readerNavMenuSearchButton {
+  display: inline-block;
+  color: #999;
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+body.dark .header .menuButton,
+body.dark .header .readerNavMenuSearchButton,
+body.dark .header .NavigationMenuLink {
+  color: #cccccc;
+}
+.header .menuButton {
+  font-size: 24px;
+  line-height: 24px;
+  margin-top: 2px;
+}
+.header .searchBox {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  text-align: inherit;
+  background: #ededec;
+  border-radius: 250px;
+  width: 150px;
+  height: 30px;
+  font-size: 8px;
+}
+/* Dark: search box styling */
+body.dark .header .searchBox {
+  background: var(--black-control, #444444);
+}
+.header .searchBox input {
+  background-color: transparent; /*for firefox */
+  padding: 0;
+  flex: 1;
+  height: 100%;
+  margin-bottom: 1px;
+  font-size: var(--serif-body-font-size);
+}
+body.dark .header .searchBox input {
+  color: #eeeeee;
+}
+.header .searchBox input::placeholder {
+  font-style: normal;
+}
+body.dark .header .searchBox input::placeholder {
+  color: #bbbbbb;
+}
+.header .search {
+  outline: none;
+  border: none;
+  box-shadow: none;
+  color: black;
+  font-size: 10px;
+  margin: 0;
+  width: 100px;
+}
+.mobileNavMenu {
+  position: fixed;
+  height: calc(100vh - 60px);
+  box-sizing: border-box;
+  top: 60px;
+  width: 100%;
+  background-color: white;
+  left: 0;
+  z-index: 1000;
+  overflow-y: scroll;
+}
+@supports not selector(:has(a, b)) {
+  /* Fallback for when :has() is unsupported */
+  .mobileNavMenu {
+    position: absolute;
+  }
+}
+
+.mobileNavMenu.closed {
+  display: none;
+}
+.header .mobileNavMenu .searchBox {
+  width: 100%;
+}
+.mobileNavMenu a,
+.mobileNavMenu .mobileMenuButton {
+  display: flex;
+  align-items: center;
+  color: #666;
+  font-size: 16px;
+  padding: 15px;
+  border-bottom: 1px solid #ededec;
+}
+.mobileNavMenu .mobileMenuButton {
+  width: 100%;
+  background: none;
+  border: none;
+  border-bottom: 1px solid #ededec;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+.mobileNavMenu .mobileAccountRow {
+  display: flex;
+  align-items: center;
+  color: #666;
+  font-size: 16px;
+  padding: 15px;
+  border-bottom: 1px solid #ededec;
+}
+.mobileNavMenu .mobileAccountLabel {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mobileNavMenu a > img {
+  margin-inline-end: 15px;
+  width: 16px;
+  height: 16px;
+  position: relative;
+  top: 3px;
+}
+.mobileNavMenu a.blue {
+  background-color: #18345d;
+  color: white;
+  border-bottom: unset;
+}
+.mobileNavMenu a.blue img {
+  filter: invert(1);
+  opacity: 1;
+}
+.header .home {
+  margin-top: 2px;
+}
+.header .home img {
+  vertical-align: middle;
+  height: 27.5px;
+  margin-top: -7px;
+  width: 101px;
+}
+html.dark .header .home .appHeaderLogo {
+  filter: brightness(0) invert(1);
+}
+.header .accountLinks {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  margin-top: 2px;
+  color: #666;
+}
+.header .accountLinks > * {
+  margin-inline-start: 17px;
+  position: relative;
+}
+.header .accountLinks.anon a {
+  margin: 0;
+}
+.help {
+  color: grey;
+}
+
+.help:hover {
+  color: black;
+}
+@media screen and (max-width: 910px) {
+  .header .headerInner {
+    padding: 0 15px;
+  }
+  .header .accountLinks .login {
+    padding: 5px 5px;
+  }
+  .header .accountLinks {
+    margin-inline-start: 5px;
+  }
+}
+@media screen and (max-width: 580px) {
+  .accountLinks .help {
+    display: none;
+  }
+}
+.header .login {
+  color: #132f55;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 8px 15px;
+  border: 1px solid #132f55;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  opacity: 1;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.header .headerAuthLinks {
+  gap: 8px;
+}
+.header .headerAuthLinks > * {
+  margin-inline-start: 0;
+  position: relative;
+}
+.header .headerAuthLinks button.NavigationMenuLink {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 8px 16px;
+  border: 1px solid var(--theme-border);
+  border-radius: 999px;
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+.header .headerAuthLinks button.NavigationMenuLink:hover {
+  background: var(--theme-control);
+  border-color: var(--theme-border-strong);
+}
+.header .authButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.header .authButtonPrimary {
+  color: #ffffff;
+  background: #132f55;
+  border: 1px solid #132f55;
+}
+.headerDesktop {
+  display: block;
+}
+.headerMobile {
+  display: none;
+}
+/* Below this the full navigation has no room, and the drawer takes over. */
+@media screen and (max-width: 1023px) {
+  .headerDesktop {
+    display: none;
+  }
+  .headerMobile {
+    display: block;
+  }
+}
+.header .headerAuthLinks .authButtonPrimary {
+  font-size: 15px;
+}
+.header .headerInner.mobile {
+  padding: 0 15px;
+}
+.header .headerInner.mobile {
+  display: flex;
+}
+.mobileHeaderEnd {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 40%;
+  align-items: center;
+}
+.mobileSearchBox {
+  margin-right: 10px;
+  min-width: 175px;
+}
+.header .headerInner.mobile .mobileHeaderLanguageToggle {
+  text-align: end;
+}
+.mobileHeaderLanguageToggle.hebrew .en,
+.mobileHeaderLanguageToggle.english .he {
+  display: none;
+}
+
+.textInner {
+  transition: opacity 0.2s ease-in-out;
+  opacity: 1;
+}
+
+.textInner.loading {
+  opacity: 0.5; /* Add a subtle loading effect */
+}
+
+/* Styles used from previously existing modals */
+
+.leader {
+  font-weight: bold;
+}
+
+.center {
+  text-align: center;
+}
+.header .readerNavMenuMenuButton {
+  margin: 0 8px 0 6px;
+  font-size: 17px;
+}
+.readerNavMenuSearchButton {
+  position: relative;
+  margin: 0 9px 0 7px;
+  top: -2px;
+}
+.header .readerNavMenuSearchButton {
+  top: 2px;
+}
+.readerNavMenuSearchButton img {
+  height: 18px;
+  width: 18px;
+  opacity: 0.4;
+}
+.multiPanel .readerPanelBox {
+  box-sizing: border-box;
+}
+.readerPanelBox {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  direction: ltr; /* Even in Hebrew Interface we want scroll bars on the right */
+  transition:
+    width 220ms cubic-bezier(0.2, 0.75, 0.3, 1),
+    left 220ms cubic-bezier(0.2, 0.75, 0.3, 1);
+}
+.readerPanelEntering {
+  animation: readerPanelEnter 220ms cubic-bezier(0.2, 0.75, 0.3, 1) both;
+}
+@keyframes readerPanelEnter {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.readerPanelBox + .readerPanelBox {
+  border-left: 1px solid #eee;
+}
+.readerPanelBox.sidebar {
+  border-left: none;
+}
+
+@media (max-width: 767px) {
+  .mobileReaderTabsOverview {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    overflow-y: auto;
+    background: linear-gradient(180deg, #f2f1ee 0%, #e5e5e2 100%);
+    color: #23262b;
+    animation: mobileReaderTabsFadeIn 180ms ease-out;
+  }
+
+  .mobileReaderTabsTopbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: flex-start;
+    min-height: 54px;
+    padding: max(14px, env(safe-area-inset-top)) 18px 8px;
+    pointer-events: none;
+  }
+
+  .mobileReaderTabsTopbar button {
+    border: none;
+    background: transparent;
+    color: #d6453e;
+    padding: 4px;
+    font-size: 15px;
+    font-weight: 400;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .mobileReaderTabsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 14px;
+    padding: calc(max(14px, env(safe-area-inset-top)) + 48px) 14px
+      calc(max(16px, env(safe-area-inset-bottom)) + 86px);
+  }
+
+  .mobileReaderTabItem {
+    position: relative;
+    min-width: 0;
+  }
+
+  .mobileReaderTabCard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    aspect-ratio: 0.74;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    background: #ffffff;
+    color: #1b1d21;
+    padding: 22px 14px 18px;
+    text-align: left;
+    box-shadow: 0 8px 24px rgba(24, 30, 40, 0.08);
+    cursor: pointer;
+  }
+
+  .mobileReaderTabCard::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 42%;
+    background: linear-gradient(transparent, #ffffff);
+    pointer-events: none;
+  }
+
+  .mobileReaderTabCard.active {
+    border: 2px solid var(--mobile-tab-accent, #5e6b7e);
+    padding: 21px 13px 17px;
+  }
+
+  .mobileReaderTabHeading {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    margin-bottom: 5px;
+    font-family: var(--english-serif-font-family);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mobileReaderTabPreview {
+    overflow: hidden;
+    font-family: var(--english-serif-font-family);
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .mobileReaderTabClose {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(71, 74, 80, 0.66);
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  .mobileReaderTabClose svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .mobileReaderTabLabel {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    padding: 9px 4px 0;
+    font-size: 12px;
+  }
+
+  .mobileReaderTabLabel strong {
+    overflow: hidden;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mobileReaderTabsBottombar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 18px max(14px, env(safe-area-inset-bottom));
+    background: linear-gradient(transparent, rgba(229, 229, 226, 0.96) 35%);
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .mobileReaderTabsRoundButton {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(20, 22, 28, 0.08);
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .mobileReaderTabsRoundButton svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .mobileReaderTabsDone {
+    background: #223861;
+    color: #ffffff;
+  }
+
+  body.dark .mobileReaderTabsOverview {
+    background: linear-gradient(180deg, var(--black-surface, #17191d) 0%, var(--black-bg, #0d0e11) 100%);
+    color: #f4f5f7;
+  }
+
+  body.dark .mobileReaderTabCard {
+    border-color: rgba(255, 255, 255, 0.1);
+    background: var(--black-raised, #202327);
+    color: #f1f3f5;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+  }
+
+  body.dark .mobileReaderTabCard::after {
+    background: linear-gradient(transparent, var(--black-raised, #202327));
+  }
+
+  body.dark .mobileReaderTabsBottombar {
+    background: linear-gradient(transparent, rgba(13, 14, 17, 0.96) 35%);
+  }
+
+  body.dark .mobileReaderTabsRoundButton {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  body.dark .mobileReaderTabsDone {
+    background: #36558a;
+  }
+
+  @keyframes mobileReaderTabsFadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+.readerPanel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: inherit;
+}
+.readerContent {
+  width: 100%;
+  height: calc(100% - 60px);
+  background-color: inherit;
+  position: relative;
+}
+/* Keep the reading panels' scrollbars quiet without hiding the scroll handle. */
+@media (forced-colors: none) {
+  .readerContent,
+  .readerContent .connectionsPanel .texts {
+    --reader-scrollbar-thumb: rgba(0, 0, 0, 0.18);
+    scrollbar-width: thin;
+    scrollbar-color: var(--reader-scrollbar-thumb) transparent;
+  }
+  .readerContent:hover,
+  .readerContent:focus-within,
+  .readerContent .connectionsPanel .texts:hover,
+  .readerContent .connectionsPanel .texts:focus-within {
+    --reader-scrollbar-thumb: rgba(0, 0, 0, 0.32);
+  }
+  .dark .readerContent,
+  .dark .readerContent .connectionsPanel .texts {
+    --reader-scrollbar-thumb: rgba(255, 255, 255, 0.22);
+  }
+  .dark .readerContent:hover,
+  .dark .readerContent:focus-within,
+  .dark .readerContent .connectionsPanel .texts:hover,
+  .dark .readerContent .connectionsPanel .texts:focus-within {
+    --reader-scrollbar-thumb: rgba(255, 255, 255, 0.4);
+  }
+  /* Fallback for browsers without the standard scrollbar properties. */
+  .readerContent::-webkit-scrollbar,
+  .readerContent .connectionsPanel .texts::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .readerContent::-webkit-scrollbar-track,
+  .readerContent .connectionsPanel .texts::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .readerContent::-webkit-scrollbar-thumb,
+  .readerContent .connectionsPanel .texts::-webkit-scrollbar-thumb {
+    background: var(--reader-scrollbar-thumb);
+    border-radius: 999px;
+  }
+}
+.readerContentLoading {
+  overflow: hidden;
+}
+.readerLoadingSkeleton {
+  box-sizing: border-box;
+  display: flex;
+  width: min(100%, 780px);
+  min-height: 100%;
+  margin: 0 auto;
+  padding: clamp(34px, 7vh, 76px) clamp(28px, 8vw, 88px) 72px;
+  flex-direction: column;
+  align-items: stretch;
+}
+.readerLoadingTitle {
+  align-self: center;
+  margin-bottom: 28px;
+}
+.readerLoadingLines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.readerLoadingLine:nth-child(4n) {
+  margin-bottom: 12px;
+}
+.readerPreferenceSkeleton {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: inherit;
+}
+html[data-bible-source='external']
+  .readerContent[data-bible-source='local']
+  > .readerPreferenceSkeleton,
+html[data-bible-source='local']
+  .readerContent[data-bible-source='external']
+  > .readerPreferenceSkeleton {
+  display: flex;
+}
+html[data-bible-source='external']
+  .readerContent[data-bible-source='local']
+  > :not(.readerPreferenceSkeleton),
+html[data-bible-source='local']
+  .readerContent[data-bible-source='external']
+  > :not(.readerPreferenceSkeleton) {
+  visibility: hidden;
+}
+.bibleRelatedVerseSkeleton {
+  display: flex;
+  width: 100%;
+  min-height: 2.9em;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .readerPanelBox {
+    transition: none;
+  }
+  .readerPanelEntering {
+    animation: none;
+  }
+}
+.dark .readerContent {
+  color: white;
+}
+.readerPanel .content {
+  direction: ltr; /* Even in Hebrew Interface, we want scroll bars on the right */
+}
+.readerPanel .he {
+  direction: rtl;
+  text-align: right;
+  unicode-bidi: initial;
+}
+.readerPanel.hebrew .readerNavMenu .gridBox {
+  direction: rtl;
+}
+.interface-english .readerPanel .readerNavMenu,
+.readerPanel.english .readerNavMenu .gridBox {
+  direction: ltr;
+}
+.readerPanel.bilingual .readerNavMenu .gridBox {
+  direction: ltr;
+}
+.readerPanel.english .he {
+  display: none;
+}
+.readerPanel.english .en {
+  display: inline;
+}
+.readerPanel.hebrew .he {
+  display: inline;
+  text-align: right;
+}
+.readerPanel.hebrew .en {
+  display: none;
+}
+.languageToggle {
+  display: inline;
+  line-height: 32px;
+}
+.languageToggle img {
+  opacity: 0.4;
+  height: 18px;
+  width: 18px;
+}
+.bilingual .languageToggle .he {
+  display: none;
+}
+.readerPanel.light {
+  background-color: white;
+}
+.readerPanel.dark {
+  background-color: var(--black-bg, #333331);
+}
+/* Body-scoped dark mode for reader panel */
+body.dark .readerPanel {
+  background-color: var(--black-bg, #333331);
+}
+/* Reader verse background via classes (theme driven by CSS variables) */
+.segmentText.is-selected {
+  background-color: var(--verse-selected-bg);
+}
+.segmentText.is-highlighted {
+  background-color: var(--verse-highlighted-bg);
+}
+.readerNavMenu {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+.readerNavMenu .content {
+  box-sizing: border-box;
+  overflow-y: scroll;
+  -webkit-overflow-scrolling: touch;
+  font-size: 16px;
+}
+.readerNavMenu .content {
+  padding: 60px 0 0 0;
+}
+.readerNavMenu.compare .content,
+.readerNavCategoryMenu.compare .content,
+.bookPage.compare .content {
+  padding: 30px 10px;
+}
+.readerNavMenu .content .contentInner {
+  width: 725px;
+  margin: 0 auto;
+  min-height: 520px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding-bottom: 70px;
+  padding-inline-start: 30px;
+  padding-inline-end: 30px;
+}
+.navTitle {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+.navTitle.tight {
+  margin-bottom: 15px;
+}
+.readerNavMenu .navTitle h1 {
+  margin-bottom: 0;
+}
+.navTitle + .dedication {
+  margin-bottom: 20px;
+}
+.navSidebarModule + .dedication {
+  margin-top: -30px;
+}
+.navTitle .languageToggle,
+.tocTitle .languageToggle,
+.header .languageToggle {
+  text-align: center;
+  color: #ccc;
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 22px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+.sidebarLayout {
+  display: flex;
+  flex-direction: row;
+}
+@media (max-width: 700px) {
+  .sidebarLayout {
+    flex-direction: column;
+  }
+  .navSidebar {
+    display: none;
+  }
+}
+@media (min-width: 1485px) {
+  .sidebarLayout {
+    max-width: 1485px; /*assuming inner is 665 and sidebar 420*/
+    margin: 0 auto;
+  }
+}
+.sidebarLayout h1 {
+  --english-font: var(--english-sans-serif-font-family);
+  --hebrew-font: var(--hebrew-sans-serif-font-family);
+}
+.readerPanel.hebrew .followsContentLang {
+  direction: rtl;
+}
+.navSidebar {
+  width: 420px;
+  background-color: #fbfbfa;
+  /* HACK: add grey background beyond bounding box of sidebar by utilizing negative margins! */
+  border-top: 80px solid #fbfbfa;
+  border-bottom: 120px solid #fbfbfa;
+  margin: -80px 0 0 0;
+  line-height: 1.25;
+}
+.navSidebarModule {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 34px;
+  padding: 0 44px;
+}
+.connectionsPanel .navSidebarModule {
+  padding: initial;
+}
+.readerPanel .navSidebarModule h3,
+.readerPanel .navSidebarModule h1,
+.readerPanel .bookPage h3 {
+  margin: 0 0 20px;
+  font-size: 22px;
+  text-transform: none;
+  letter-spacing: 0;
+  border-bottom: 1px solid var(--light-grey);
+  padding-bottom: 14px;
+  font-weight: 500;
+  height: auto;
+}
+.navSidebarModule.blue {
+  background-color: var(--churchwritings-blue);
+  color: white;
+  padding: 34px 44px 45px;
+}
+.readerPanel .navSidebarModule.blue h3 {
+  color: white;
+}
+.navSidebarModule .button {
+  margin: 12px 0 0 0;
+}
+body.dark .navSidebarModule a.button[href='/newsletter'] {
+  background-color: #ffffff;
+  color: #25272b;
+}
+body.dark .navSidebarModule a.button[href='/newsletter']:hover {
+  background-color: #f2f2f2;
+  color: #17191c;
+}
+body.dark .navSidebarModule a.button[href='/newsletter'] svg {
+  color: #25272b;
+  fill: #25272b !important;
+}
+.navSidebarModule .button img {
+  filter: invert(1);
+  height: 18px;
+  width: 18px;
+  margin-inline-end: 10px;
+  vertical-align: middle;
+  margin-top: -2px;
+}
+.navSidebar .button.white img {
+  filter: none;
+  opacity: 0.6;
+}
+.navSidebar .button + .button {
+  margin-inline-start: 7px;
+}
+.navSidebar a.inTextLink {
+  color: inherit;
+  text-decoration: underline;
+  margin-inline-start: 5px;
+}
+.navSidebarModule.wide {
+  display: flex;
+  margin-bottom: 0;
+}
+.navSidebarModule.wide div:first-child {
+  flex: 1;
+}
+.navSidebarModule.wide .button {
+  margin-top: 0;
+}
+.readerNavMenuCloseButton:hover {
+  text-decoration: none;
+}
+.readerNavMenuCloseButton:hover {
+  text-decoration: none;
+}
+.readerNavMenu h1 {
+  text-align: flex-start;
+  color: #666;
+  position: relative;
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0 0px 30px 0;
+  height: auto;
+  text-transform: none;
+}
+.readerNavMenu h1 img {
+  margin-inline-end: 9px;
+}
+.readerNavMenu h1 :not(.languageToggle) .en {
+  font-family: var(--font-roboto), 'Helvetica Neue', 'Helvetica', sans-serif;
+}
+.readerNavMenu h1 .button {
+  position: absolute;
+  right: 0;
+  top: 0;
+  padding: 0;
+  margin: 0;
+  line-height: 26px;
+}
+
+h1 .languageToggle {
+  text-align: center;
+  position: absolute;
+  right: 0;
+  color: #ccc;
+  display: block;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  line-height: 34px;
+  cursor: pointer;
+}
+h1 div.languageToggle .en {
+  font-family:
+    'Taamey Frank', 'adobe-garamond-pro', var(--font-crimson-text), Georgia, 'Times New Roman',
+    serif;
+  font-weight: normal;
+}
+h1 .languageToggle .he {
+  font-family: 'adobe-garamond-pro', var(--font-crimson-text), Georgia, serif;
+  font-size: 22px;
+}
+.authorIndex {
+  width: 50%;
+  font-size: var(--serif-h3-font-size);
+  margin-bottom: 10px;
+  padding-right: 20px;
+  box-sizing: border-box;
+}
+@media (max-width: 450px) {
+  .authorIndex {
+    width: 100%;
+    padding: 0;
+  }
+}
+.readerPanel h2,
+.readerPanel h3 {
+  text-transform: uppercase;
+  text-align: flex-start;
+  font-size: 15px;
+  color: #666;
+  margin: 30px 0 0 0;
+  font-weight: normal;
+}
+.readerNavCategoryMenu .category .gridBoxItem {
+  margin: 0 5px;
+  padding: 0;
+}
+.navBlock {
+  padding-bottom: 12px;
+  border-top: 1px solid #ededec;
+}
+.navBlock.withColorLine {
+  border-top: 4px solid transparent;
+}
+.navBlockTitle {
+  text-align: flex-start;
+  font-size: 24px;
+  padding: 15px 0 8px;
+  margin: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  line-height: 1.3;
+  flex: 1;
+  font-weight: 400;
+}
+a.navBlockTitle {
+  color: #000;
+  margin-inline-end: 20px;
+}
+a.navBlockTitle:hover {
+  text-decoration: none;
+  color: var(--dark-grey);
+}
+.navBlockTitle .subtitle {
+  color: var(--dark-grey);
+  margin-inline-start: 5px;
+}
+.navBlockDescription {
+  font-size: 14px;
+  line-height: 18px;
+  color: #666;
+  margin-inline-end: 20px;
+  --english-font: var(--english-sans-serif-font-family);
+  --hebrew-font: var(--hebrew-sans-serif-font-family);
+}
+.hebrew .navBlockDescription {
+  line-height: 24px;
+}
+.categoryFilter:not(.withBooks) .sidebarDescription {
+  display: none;
+}
+.sidebarDescription {
+  color: var(--dark-grey);
+  --english-font: var(--english-sans-serif-font-family);
+  --hebrew-font: var(--hebrew-sans-serif-font-family);
+  font-size: var(--sans-serif-small-font-size);
+  padding-top: 10px;
+}
+.bilingual .navBlock .he {
+  display: none;
+}
+.navSidebarModule.wide {
+  background-color: #fafafb;
+  padding: 24px;
+  border-radius: 6px;
+}
+.navSidebarModule.wide h3 {
+  border-bottom: none;
+  margin-bottom: 0px;
+}
+.bilingual .readerNavMenu .he {
+  display: none;
+}
+.uppercase {
+  text-transform: uppercase;
+}
+.readerNavMenu .divider {
+  color: #ccc;
+}
+.readerNavCategoryMenu {
+  height: 100%;
+}
+.readerNavMenu.readerNavCategoryMenu .navTitle {
+  margin-bottom: 40px;
+}
+.readerNavMenu.readerNavCategoryMenu h1 {
+  color: #000;
+  text-transform: uppercase;
+  font-size: 30px;
+  --english-font: var(--english-serif-font-family);
+  --hebrew-font: var(--hebrew-serif-font-family);
+}
+.readerNavCategoryMenu h2 {
+  font-size: 18px;
+  color: #666;
+  margin: 0 0 20px;
+}
+.readerNavCategoryMenu .content .category,
+.readerNavCategoryMenu .content .gridBox {
+  margin-bottom: 40px;
+}
+.readerNavCategory:active {
+  background-color: #ededed;
+}
+.categoryColorLine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  z-index: 101;
+}
+.bookPage .readerTextToc {
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+.bookPage .readerTextToc .en {
+  font-family: var(--font-roboto), 'Helvetica Neue', 'Helvetica', sans-serif;
+}
+.bookPage .readerTextToc .he {
+  font-family: var(--font-heebo), sans-serif;
+}
+.readerNavMenu .dedication {
+  text-align: flex-start;
+  color: #666;
+  background-color: #fbfbfa;
+  padding: 26px 19px;
+  font-size: 18px;
+  margin-bottom: 27px;
+}
+.readerNavMenu .dedication a {
+  text-decoration: underline;
+}
+.bookPage .dedication {
+  margin: 25px 0 10px;
+  text-align: center;
+  font-size: 18px;
+  font-style: italic;
+}
+.bookPage .dedication {
+  text-align: flex-start;
+}
+.readerNavMenu .dedication .int-en {
+  font-family: 'adobe-garamond-pro', var(--font-crimson-text), Georgia, serif;
+  font-style: italic;
+}
+.bookPage .tocTop {
+  padding-bottom: 15px;
+}
+.bookPage .tocCategory {
+  color: #999;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.bookPage .tocCategory .en {
+  --english-font: var(--english-sans-serif-font-family);
+}
+.bookPage .tocTitle,
+.bookMetaDataBox .title {
+  text-align: center;
+  font-size: 30px;
+  line-height: 1.3;
+  unicode-bidi: plaintext;
+}
+.bookPage.fullBookPage .tocTitle {
+  text-align: flex-start;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+.bookPage .authorStatement {
+  font-size: 17px;
+  color: #999;
+  margin-top: 6px;
+  letter-spacing: 1px;
+}
+.bookPage .authorStatement .he {
+  font-family: var(--font-heebo), sans-serif;
+}
+.bookPage .authorStatement a {
+  color: #333;
+}
+.authorStatement span p {
+  display: inline-block;
+}
+.fullBookPage .about {
+  margin-top: 10px;
+}
+.bookPage.fullBookPage .tocTitleControls {
+  display: flex;
+}
+.bookPage .content {
+  box-sizing: border-box;
+  text-align: center;
+  height: 100%;
+}
+.bookPage.fullBookPage .content {
+  text-align: flex-start;
+}
+.textTableOfContents .sectionLink {
+  display: inline-block;
+  height: 50px;
+  min-width: 50px;
+  line-height: 50px;
+  vertical-align: middle;
+  font-size: 18px;
+  font-weight: lighter;
+  margin: 3px;
+  text-align: center;
+  background-color: #fbfbfa;
+  color: #666;
+  cursor: pointer;
+  padding: 0 6px;
+  box-sizing: border-box;
+}
+/* Same reasoning as .bookTocNumberButton: the numbered chapter grid is a run of
+   figures, so it takes the sans stack. .chapterTitleLink is excluded — those
+   rows carry prose and stay in the library's serif. */
+.textTableOfContents .sectionLink:not(.chapterTitleLink) {
+  font-family: var(--english-sans-serif-font-family, sans-serif);
+  font-variant-numeric: tabular-nums;
+}
+.textTableOfContents .tocLevel.chapterTitleList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.textTableOfContents .sectionLink.chapterTitleLink {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: auto;
+  min-height: 50px;
+  line-height: 1.35;
+  text-align: left;
+  white-space: normal;
+  margin: 0;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.textTableOfContents .sectionLink.chapterTitleLink span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.connectionsPanel .textTableOfContents .sectionLink {
+  background-color: #ffffff;
+  color: #000000;
+}
+.textTableOfContents .sectionLink.current {
+  background-color: var(--churchwritings-blue);
+  color: #ffffff;
+}
+.bookPage .content .tab-view.largeTabs {
+  padding: 20px 0 40px;
+  text-align: flex-start;
+}
+.bookPage.compare .content .textTableOfContents {
+  padding: 10px 0;
+}
+.textTableOfContents > .tocLevel {
+  margin-bottom: 30px;
+}
+.textTableOfContents .tocLevel {
+  display: block;
+}
+.hebrew .textTableOfContents,
+.english .noLangToggleInHebrew .textTableOfContents,
+.bilingual .noLangToggleInHebrew .textTableOfContents {
+  text-align: right;
+}
+.english .noLangToggleInHebrew .textTableOfContents,
+.bilingual .noLangToggleInHebrew .textTableOfContents {
+  direction: rtl;
+}
+.bookPage .content h2 {
+  text-transform: uppercase;
+  color: #999;
+  padding: 10px 0;
+  margin-bottom: 14px;
+}
+.bookPage .content h2[role='button'] {
+  cursor: pointer;
+}
+.bookPage .content h2 img {
+  opacity: 0.43;
+  padding: 0 5px;
+  height: 10px;
+  width: 10px;
+}
+.bookPage .versionSectionHeader {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+select {
+  width: 100%;
+  margin: 10px auto;
+  background-color: white;
+  font-size: 14px;
+  height: 50px;
+  border-color: #ccc;
+  border-radius: 3px;
+  color: #333;
+  font-family: var(--font-roboto), 'Helvetica Neue', 'Helvetica', sans-serif;
+}
+.searchContent h1 {
+  font-size: 30px;
+  color: #000;
+  margin-bottom: 5px;
+  --english-font: var(--english-serif-font-family);
+  --hebrew-font: var(--hebrew-serif-font-family);
+}
+.searchContent .searchTopLine {
+  margin-bottom: 15px;
+}
+
+.searchContent .searchResultList {
+  /* padding-top: 25px; */
+  max-width: 665px;
+  /* padding-top: 25px; */
+  max-width: 665px;
+}
+
+@media (min-width: 701px) {
+  /* prevent width of left-pane from changing due to content size when filters applied */
+  .searchContent .searchResultList {
+    width: 60vw;
+  }
+}
+.topicBackLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--churchwritings-blue);
+  text-decoration: none;
+  margin-bottom: 8px;
+  font-family: var(--english-serif-font-family);
+}
+.topicBackLink:hover,
+.topicBackLink:focus {
+  text-decoration: underline;
+}
+.topicBackArrow {
+  font-size: 16px;
+  line-height: 1;
+}
+.searchBox button {
+  border: 0;
+}
+.searchContent .result {
+  padding-bottom: 20px;
+}
+.searchContent .result a:hover {
+  text-decoration: none;
+}
+.readerPanel.english .searchContent .snippet.he,
+.readerPanel.hebrew .searchContent .snippet.en,
+.bilingual .searchContent .snippet.he {
+  display: block;
+}
+.searchContent .snippet {
+  font-size: 18px;
+  color: #000;
+}
+.searchContent .result .version {
+  color: #999;
+  font-family: var(--font-roboto), 'Helvetica Neue', 'Helvetica', sans-serif;
+  font-size: 13px;
+  margin: 15px 0 5px;
+  display: flex;
+  align-items: center;
+}
+.readerNavMenu .sheet {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-bottom: 1px solid #eee;
+  color: black;
+}
+.readerNavMenu .sheet:hover {
+  text-decoration: none;
+}
+.readerControls {
+  position: relative;
+  top: 0;
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  z-index: 100;
+  height: 60px;
+  line-height: 60px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  background-color: #fbfbfa;
+}
+.dark .readerControls {
+  background-color: var(--black-surface, #2d2d2b);
+  color: white;
+  border-color: var(--black-line, #444);
+}
+.dark .readerControls .readerTextToc .readerTextTocBox {
+  color: white;
+}
+.readerNavMenuCloseButton {
+  font-family: var(--english-serif-font-family);
+}
+.readerControls.connectionsHeader {
+  background-color: #f3f3f2;
+  white-space: nowrap;
+  box-shadow: none;
+}
+.readerControls.connectionsHeader.fullPanel {
+  background-color: #ededed;
+}
+/* Dark mode for reader controls/header using body-scoped class */
+body.dark .readerControls {
+  background-color: var(--black-surface, #2d2d2b);
+  color: white;
+  border-color: var(--black-line, #444);
+}
+body.dark .readerControls .readerTextToc .readerTextTocBox {
+  color: white;
+}
+body.dark .readerControls.connectionsHeader,
+body.dark .readerControls.connectionsHeader.fullPanel {
+  background-color: var(--black-surface, #2d2d2b);
+}
+.readerControls .connectionsPanelHeader .connectionsHeaderTitle {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 16px;
+  font-weight: lighter;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.connectionsPanelHeader .connectionsHeaderTitle.active {
+  text-transform: none;
+  cursor: pointer;
+}
+.connectionsHeaderTitle .fa-chevron-left {
+  margin-right: 0;
+  display: flex;
+  align-items: center;
+}
+.connectionsHeaderTitle .fa-chevron-left {
+  color: #999;
+}
+/* Back arrow color in connections header (side panel) */
+.readerControls.connectionsHeader .fa-chevron-left {
+  color: #666666; /* match close button in light mode */
+}
+body.dark .readerControls.connectionsHeader .fa-chevron-left {
+  color: #ffffff;
+}
+.readerControls .readerControlsInner {
+  position: relative;
+  width: 760px;
+  margin: 0 auto;
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.readerControls .readerControlsInner.readerControlsInnerCentered {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 2fr) 1fr;
+  justify-content: stretch;
+}
+.readerControls .readerControlsInner.readerControlsInnerCentered .readerTextToc {
+  justify-self: center;
+  width: 100%;
+  max-width: 100%;
+}
+.readerControls .readerControlsInner.readerControlsInnerCentered .readerTextToc .readerTextTocBox {
+  width: 100%;
+}
+.readerControls
+  .readerControlsInner.readerControlsInnerCentered
+  .readerTextToc
+  .readerTextTocBox
+  a {
+  width: 100%;
+  align-items: stretch;
+}
+.readerControls .readerControlsInner.readerControlsInnerCentered .readerControlsTitle,
+.readerControls .readerControlsInner.readerControlsInnerCentered .readerTextVersion {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+}
+.readerControls .readerControlsInner.readerControlsInnerCentered .leftButtons {
+  justify-content: flex-start;
+}
+.readerControls .readerControlsInner.readerControlsInnerCentered .rightButtons {
+  justify-content: flex-end;
+}
+.compare .readerControls .readerControlsInner {
+  padding: 0 25px;
+}
+.readerControls.connectionsHeader .readerControlsInner {
+  padding: 0 34px;
+}
+.readerControls .readerTextToc a {
+  color: inherit;
+}
+.readerControls .readerTextToc a:hover {
+  text-decoration: none;
+}
+.readerControls .readerTextToc .readerTextTocBox h1 {
+  display: unset;
+  font-size: unset;
+  font-weight: unset;
+  margin-block-start: unset;
+  margin-block-end: unset;
+}
+.readerControls .readerTextToc .readerTextTocBox a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.readerControls .readerTextToc .readerTextTocBox a .readerControlsTitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.readerControls.connectionsHeader .readerTextToc {
+  font-family: var(--font-roboto), 'Helvetica Neue', 'Helvetica', sans-serif;
+  text-transform: uppercase;
+  color: #666;
+  width: 100%;
+}
+.readerControls .readerTextToc.attributed .readerTextTocBox {
+  line-height: 1.2;
+}
+.interface-english .leftButtons {
+  display: flex;
+  flex-direction: row;
+  text-align: left;
+}
+.interface-english .rightButtons {
+  display: flex;
+  flex-direction: row;
+  text-align: right;
+}
+.readerControls .leftButtons,
+.readerControls .rightButtons {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  align-self: center;
+  margin-top: 0;
+}
+/* icons need a little nudge in flipped hebrew mode */
+.leftButtons .readerNavMenuSearchButton,
+.leftButtons .readerNavMenuMenuButton,
+.leftButtons .readerNavMenuCloseButton,
+.rightButtons .readerOptions,
+.rightButtons .readerNavMenuCloseButton {
+  width: 40px;
+  height: 56px;
+  line-height: 56px;
+  color: #666666;
+  font-size: 20px;
+  display: inline-block;
+  cursor: pointer;
+}
+.readerControls .leftButtons .readerNavMenuCloseButton,
+.readerControls .rightButtons .readerNavMenuCloseButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.readerOptions .int-en {
+  margin-right: 4px;
+}
+.rightButtons .readerOptions {
+  vertical-align: middle;
+}
+.rightButtons .readerOptions:hover {
+  text-decoration: none;
+}
+.leftButtons .readerNavMenuMenuButton {
+  font-size: 24px;
+  margin-top: 6px;
+}
+.compare .leftButtons .readerNavMenuMenuButton {
+  font-size: 20px;
+}
+.leftButtons .readerNavMenuCloseButton {
+  font-size: 44px;
+}
+/* Ensure header icon buttons go white in dark mode */
+body.dark .leftButtons .readerNavMenuCloseButton,
+body.dark .rightButtons .readerNavMenuCloseButton {
+  color: #ffffff;
+}
+.readerControls .mobileReaderTabsTrigger {
+  position: relative;
+}
+.readerControls .mobileReaderTabsIcon {
+  position: relative;
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+}
+.readerControls .mobileReaderTabsIcon > svg {
+  width: 24px;
+  height: 24px;
+}
+.readerControls .mobileReaderTabsCount {
+  position: absolute;
+  top: 2px;
+  right: 1px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  color: currentColor;
+  font-family: var(--english-sans-serif-font-family);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+.leftButtons .readerNavMenuSearchButton span,
+.rightButtons .readerOptions img,
+.leftButtons .readerNavMenuCloseButton span {
+  vertical-align: middle;
+}
+.readerControls .readerTextToc {
+  font-size: 18px;
+  box-sizing: border-box;
+  height: 50px;
+  text-align: center;
+  display: inline-block;
+  cursor: pointer;
+  vertical-align: middle;
+  min-width: 0; /* see https://css-tricks.com/flexbox-truncated-text/ */
+}
+.readerControls .readerTextToc.connected,
+.readerControls .readerTextToc.connected a {
+  cursor: initial;
+}
+.hebrew .readerControls .readerTextToc {
+  direction: rtl;
+}
+.english .readerControls .readerTextToc {
+  direction: ltr;
+}
+.interface-english .bilingual .readerControls .readerTextToc {
+  direction: ltr;
+}
+.readerControls .readerTextToc .readerTextTocBox {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.readerControls .readerTextToc .readerTextTocBox a h1,
+.readerControls .readerTextToc .readerTextTocBox a span,
+.readerControls .readerTextToc .readerTextTocBox a div {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 100%;
+}
+.readerControls .readerTextToc .readerTextVersion {
+  font-size: 15px;
+  color: #999;
+}
+.readerControls .readerTextToc .fa {
+  color: #999;
+  font-weight: bold;
+  margin: 0 7px;
+  vertical-align: 0;
+}
+.readerControls .readerTextToc .fa.invisible {
+  visibility: hidden;
+}
+/*.bilingual .readerTextToc .he {
+  display: none;
+}*/
+.readerOptions img {
+  height: 16px;
+}
+.dark .readerOptions img {
+}
+.readerOptionsPanel {
+  position: absolute;
+  width: 100%;
+  top: 58px;
+  right: 0;
+  padding: 20px;
+  box-sizing: border-box;
+  direction: ltr;
+  background: #fbfbfa;
+  border-bottom: 1px solid #ccc;
+  z-index: 103;
+}
+/* Dark: styling modal container */
+.dark .readerOptionsPanel,
+body.dark .readerOptionsPanel {
+  background: var(--black-surface, #2d2d2b);
+  border-bottom-color: var(--black-line, #444);
+}
+.readerOptionsPanelInner {
+  max-width: 530px;
+  margin: 0 auto;
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: space-between;
+  color: #999;
+}
+/* Dark: styling modal text */
+.dark .readerOptionsPanelInner,
+body.dark .readerOptionsPanelInner {
+  color: #cfcfcf;
+}
+.toggleSet {
+  display: inline-block;
+  width: 47%;
+  margin: 2px auto 0 auto;
+}
+/* #accountSettingsPage .saveCancel {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+} */
+.toggleSet .toggle-set-label {
+  --english-font: var(--english-sans-serif-font-family);
+  --hebrew-font: var(--english-sans-serif-font-family);
+  text-transform: uppercase;
+}
+.toggleSet .toggle-set-label {
+  font-size: 13px;
+  display: block;
+  text-align: center;
+  margin: 10px;
+  letter-spacing: 1.5px;
+}
+.toggleSetToggleBox {
+  display: flex;
+}
+.toggleSet.markers .toggleOption,
+.toggleSet.highlights .toggleOption,
+.toggleSet.darkMode .toggleOption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.toggleOption {
+  font-size: 26px;
+  box-sizing: border-box;
+  text-align: center;
+  border: 1px solid #ccc;
+  margin-left: -1px;
+  padding: 4px;
+  height: 42px;
+  line-height: 34px;
+  flex: 1;
+  background-color: #fbfbfa;
+  vertical-align: middle;
+}
+/* Dark: toggle buttons */
+.dark .toggleOption,
+body.dark .toggleOption {
+  background-color: var(--black-surface, #2b2b29);
+  border-color: var(--black-line, #555);
+  color: #dddddd;
+}
+.toggleSet.fontSize .toggleOption {
+  color: black;
+}
+/* Dark: font-size buttons text color */
+.dark .toggleSet.fontSize .toggleOption,
+body.dark .toggleSet.fontSize .toggleOption {
+  color: #ffffff;
+}
+.toggleSet.biLayout .toggleOption img,
+.toggleSet.layout .toggleOption img {
+  opacity: 0.5;
+}
+.toggleOption:first-child {
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+.toggleOption:last-child {
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+  border-right: 1px solid #999;
+}
+.toggleOption.on,
+.toggleOption:hover {
+  background-color: white;
+  color: black;
+}
+/* Dark: toggle buttons active/hover */
+.dark .toggleOption.on,
+.dark .toggleOption:hover,
+body.dark .toggleOption.on,
+body.dark .toggleOption:hover {
+  background-color: var(--black-raised, #3a3a38);
+  color: #ffffff;
+}
+.toggleSet.biLayout .toggleOption.on img,
+.toggleSet.layout .toggleOption:hover img {
+  opacity: 1;
+}
+.toggleSet.separated .toggleOption {
+  margin-right: 3%;
+  border-right: 1px solid #999;
+}
+.toggleSet.separated .toggleOption:last-child {
+  margin-right: 0;
+}
+.color .toggleOption {
+  border-radius: 5px;
+  height: 38px;
+}
+.color .toggleOption.on {
+  border-color: black;
+}
+.color .light,
+.color .light.on {
+  background-color: white;
+}
+.color .dark,
+.color .dark.on {
+  background-color: #333331;
+}
+
+.toggleSet .toggleOption .he,
+.toggleSet .toggleOption .en {
+  display: inline;
+}
+.toggleOption.bilingual {
+  font-size: 18px;
+}
+.toggleOption.segmented,
+.toggleOption.continuous,
+.toggleOption.paragraph {
+  font-size: 18px;
+}
+.toggleOption.smaller,
+.toggleOption.larger {
+  font-family: var(--font-roboto), 'Helvetica Neue', 'Helvetica', sans-serif;
+}
+.toggleOption.smaller {
+  font-size: 12px;
+}
+.toggleOption.larger {
+  font-size: 22px;
+}
+.readerOptionsPanel .line {
+  margin: 20px 0;
+  border-top: 1px solid #ddd;
+}
+/* Dark: divider in styling modal */
+.dark .readerOptionsPanel .line,
+body.dark .readerOptionsPanel .line {
+  border-top-color: var(--black-line, #555);
+}
+.textRange.basetext {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 2.2em;
+  line-height: 1.6;
+  text-align: justify;
+  background-color: inherit;
+  margin: 0 auto;
+  max-width: 760px;
+  position: relative;
+  /* padding: 0 30px; */
+  padding: 0 10px;
+}
+.narrowColumn .textRange.basetext {
+}
+.narrowColumn .content .contentInner {
+  padding: 0 15px;
+}
+.textRange.basetext .title {
+  padding: 0 28px;
+  margin: 30px 0 24px 0;
+  color: #000;
+  text-align: center;
+  justify-content: center;
+  font-weight: lighter;
+  letter-spacing: 1px;
+  font-size: 1.1em;
+}
+.dark .textRange.basetext .title {
+  color: #ccc;
+}
+.textRange.basetext .title .titleBox {
+  display: inline-block;
+  border-bottom: 4px solid #e6e5e6;
+  padding: 0 6px 3px;
+}
+.dark .textRange.basetext .title .titleBox {
+  border-bottom: 4px solid var(--black-line-strong, #666);
+}
+.interface-english .readerPanel.hebrew .textRange,
+.interface-english .readerPanel.hebrew .categoryFilterGroup,
+.interface-english .readerPanel.hebrew .textTableOfContents,
+.interface-english .readerPanel.hebrew .connectionsPanel .toolsButton.more {
+  direction: rtl;
+}
+.basetext .text {
+  padding: 0 44px;
+  margin: 30px 0;
+  background-color: inherit;
+}
+.narrowColumn .basetext .text {
+  padding: 0 26px;
+}
+.parashahHeader {
+  text-align: center;
+  color: #000;
+  margin: 32px 0;
+  font-size: 24px;
+  letter-spacing: 1px;
+}
+.title + .text span:first-child .parashahHeader {
+  margin-top: -5px;
+}
+.title + .text {
+  margin-top: 0;
+}
+.segment {
+  cursor: pointer;
+  display: block;
+  background-color: inherit;
+  margin-bottom: 14px;
+}
+.continuous .segment {
+  display: inline;
+  margin: 0;
+  padding: 0.3333em 0;
+}
+.readerPanel.english.paragraph .readerParagraph {
+  display: block;
+  margin: 1em 0;
+  line-height: 1.6;
+}
+.readerPanel.english.paragraph .readerParagraph .contentSpan.en {
+  display: inline;
+}
+.readerPanel.english.paragraph .paragraphLeadNumber {
+  font-size: 1.4em;
+  font-weight: 400; /* no bold */
+  font-style: normal; /* no italics */
+  margin-right: 0.25em;
+  line-height: 1;
+  display: inline-block;
+}
+.readerPanel.english.continuous .segment {
+  padding: 0.15em 0; /* underline of named entities is cut off if padding is higher */
+}
+.continuous .clearFix {
+  display: none;
+}
+.readerPanel.english.paragraph .segment {
+  display: inline;
+  margin: 0;
+  padding: 0.3333em 0;
+}
+.readerPanel.english.paragraph .segment .segmentText::after {
+  content: ' ';
+}
+.readerPanel.english.paragraph .clearFix {
+  display: none;
+}
+.segment .segmentText {
+  display: inline;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.segment .segmentText .contentSpan,
+.segment .segmentText .contentSpan * {
+  user-select: text;
+  -webkit-user-select: text;
+}
+.segment > .he,
+.segment > .en,
+.segment > p > .he,
+.segment > p > .en {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.basetext .segment {
+  margin-bottom: 26px;
+}
+
+.continuous .segment .segmentText .poetry {
+  text-indent: initial;
+  padding-inline-start: initial;
+  display: inline;
+  margin-inline-end: 0.5em;
+}
+
+.continuous .segment .segmentText br {
+  display: none;
+  padding: 0px;
+}
+
+/*.hebrew.segmented .segment > .he,
+.hebrew.segmented .segment > p > .he{
+  display: block;
+}
+.hebrew.continuous .segment > .he,
+.hebrew.continuous .segment > p > .he{
+  display: inline;
+}*/
+.bilingual .segment > .he,
+.bilingual .segment > p > .he {
+  display: block;
+}
+.bilingual .segment > .en,
+.bilingual .segment > p > .en {
+  display: block;
+}
+.bilingual .segment > .en,
+.bilingual .segment > p > .en {
+  text-align: left;
+}
+.bilingual .segment > .he,
+.bilingual .segment > p > .he {
+  text-align: right;
+}
+.stacked.bilingual .basetext .segment {
+  margin-bottom: 14px;
+  display: block;
+}
+.stacked.bilingual .segment > .en,
+.stacked.bilingual .segment > p > .en {
+  margin-top: 6px;
+  text-align: left;
+}
+.stacked.bilingual .basetext .segment > .en,
+.stacked.bilingual .basetext .segment > p > .en {
+  margin: 10px 0 20px;
+  color: #666;
+}
+.heLeft.bilingual .basetext .text,
+.heRight.bilingual .basetext .text {
+  padding: 0;
+}
+
+.heLeft.bilingual .segment > .en,
+.heLeft.bilingual .segment > .he,
+.heRight.bilingual .segment > .en,
+.heRight.bilingual .segment > .he,
+.heLeft.bilingual .segment > p > .en,
+.heLeft.bilingual .segment > p > .he,
+.heRight.bilingual .segment > p > .en,
+.heRight.bilingual .segment > p > .he {
+  width: 50%;
+  box-sizing: border-box;
+  display: block;
+}
+.heLeft.bilingual .segment > .en,
+.heRight.bilingual .segment > .he,
+.heLeft.bilingual .segment > p > .en,
+.heRight.bilingual .segment > p > .he {
+  float: right;
+  padding-left: 20px;
+}
+.heRight.bilingual .segment > .en,
+.heLeft.bilingual .segment > .he,
+.heRight.bilingual .segment > p > .en,
+.heLeft.bilingual .segment > p > .he {
+  float: left;
+  padding-right: 20px;
+}
+.basetext .segment:active,
+.basetext .segment:focus {
+  background-color: #f5faff;
+}
+.basetext .segment:active .segmentNumber,
+.basetext .segment:focus .segmentNumber,
+.basetext .segment:active .linkCount,
+.basetext .segment:focus .linkCount {
+  background-color: transparent;
+}
+.dark .basetext .segment:active,
+.dark .basetext .segment:focus {
+  background-color: var(--black-control, #444);
+}
+.basetext .segment.highlight {
+  background-color: #f0f7ff;
+}
+.basetext .segment.highlight .segmentNumber,
+.basetext .segment.highlight .linkCount {
+  background-color: transparent;
+}
+.dark .basetext .segment.highlight {
+  background-color: var(--black-control, #444);
+}
+.textRange {
+  line-height: 1.4;
+  font-size: 1.6em;
+}
+.textRange .textInner {
+  position: relative;
+}
+.segment {
+}
+/* 
+This is an attempt to fix dictionary entries in this layout (hebrew continuous) from having the headwords flip to the right instead of left. 
+But not to use a display block directive that might break continuous mode for other English only texts
+ */
+.segment .segmentNumber,
+.segment .linkCount,
+.textRange .numberLabel {
+  position: absolute;
+  background-color: inherit;
+  font-weight: lighter;
+  color: #ccc;
+  display: block;
+  width: 30px;
+  text-align: center;
+  -webkit-text-size-adjust: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.segmentNumber .segmentNumberInner,
+.linkCount .linkCountDot {
+  display: inline-block;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.bilingual .segmentNumber .segmentNumberInner,
+.bilingual .linkCount .linkCountDot,
+.bilingual .numberLabel .numberLabelInner {
+  margin-top: 0;
+}
+.segment .segmentNumber,
+.segment .linkCount {
+  display: none;
+  line-height: 1.4;
+}
+.hebrew .segment .segmentNumber,
+.hebrew .segment .linkCount {
+  display: none;
+  line-height: 1.6;
+}
+.segment .segmentNumber .segmentNumberInner,
+.segment .segmentNumber .segmentNumberInner .he,
+.textRange .numberLabel .numberLabelInner {
+  font-size: 12px;
+  vertical-align: middle;
+}
+.segment .segmentNumber {
+  color: #000;
+  top: 0;
+}
+.dark .segment .segmentNumber {
+  color: white;
+}
+.segment .linkCount {
+}
+.segment .linkCountDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 12px;
+  background-color: black;
+  vertical-align: middle;
+}
+.dark .segment .linkCount {
+  color: var(--theme-text, #fff);
+}
+.dark .segment .linkCountDot {
+  background-color: var(--theme-text, #fff);
+}
+.readerPanel .segment .segmentNumber .en,
+.readerPanel .segment .segmentNumber .he {
+  text-align: center;
+}
+/* The gutter label is sized by its content and hung off the RIGHT edge, so it
+   grows leftward into the margin. `width: 30px` fits a Bible verse (7:34) and
+   nothing else: a chapter:paragraph:sentence ref, and more so a range like
+   110:2:2-4, overflows a centred fixed box in both directions — leftward out of
+   alignment, rightward across the text it labels. */
+.readerPanel.english .segment .segmentNumber {
+  left: auto;
+  right: calc(100% + 8px);
+  width: max-content;
+  text-align: right;
+  white-space: nowrap;
+}
+.readerPanel.hebrew .segment .segmentNumber,
+.readerPanel.bilingual .segment .segmentNumber {
+  right: -46px;
+}
+.readerPanel.hebrew .segment .linkCount,
+.readerPanel.bilingual .segment .linkCount {
+  left: -48px;
+}
+.readerPanel.english .segment .linkCount {
+  right: -46px;
+  left: auto;
+}
+.readerPanel.heLeft.bilingual .segment .segmentNumber,
+.readerPanel.heRight.bilingual .segment .segmentNumber {
+  left: 50%;
+  margin-left: -15px;
+  right: auto;
+}
+.readerPanel.heLeft.bilingual .segment .linkCount,
+.readerPanel.heRight.bilingual .segment .linkCount {
+  visibility: hidden;
+}
+/* Footnotes */
+.segment sup {
+  margin-left: 0.2em;
+  margin-right: 0.2em;
+  text-decoration: none;
+  font-family: var(--hebrew-sans-serif-font-family);
+  font-size: 0.6em;
+  line-height: 1;
+}
+.segment sup.footnote-marker {
+  color: var(--inline-link-blue);
+}
+.segment .he sup {
+  font-size: 0.6em;
+}
+.segment sup.footnote-marker:hover {
+  text-decoration: underline;
+}
+.segment sup::before {
+  padding: 12px 12px;
+  content: '';
+  margin-inline-start: -7px;
+  position: absolute;
+}
+.segment i.footnote {
+  display: none;
+  font-size: 0.8em;
+  margin-left: 0.5em;
+  margin-right: 0.5em;
+  color: #666;
+  font-style: normal;
+}
+.segment img {
+  max-width: 100%;
+}
+.segment i[data-overlay='Vilna Pages'] {
+  display: inline-block;
+}
+.segment i[data-overlay='Vilna Pages']:after {
+  color: grey;
+  content: attr(data-value);
+  font-size: 0.4em;
+  font-style: normal;
+  font-family: var(--english-sans-serif-font-family);
+}
+.segment i[data-overlay='Venice Columns'] {
+  display: inline-block;
+}
+.segment i[data-overlay='Venice Columns']:after {
+  color: grey;
+  content: attr(data-value);
+  font-size: 0.4em;
+  font-style: normal;
+  font-family: var(--english-sans-serif-font-family);
+}
+.connectionsPanelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.interface-english .connectionsPanelHeader {
+  direction: ltr;
+}
+.connectionsPanelHeader .rightButtons {
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+}
+.connectionsPanelHeader .languageToggle,
+.connectionsHeader .readerNavMenuCloseButton.circledX {
+  height: 32px;
+  width: 30px;
+  text-align: center;
+  line-height: 32px;
+}
+.readerNavMenu.compare {
+  background-color: var(--lightest-grey);
+}
+.connectionsPanelHeader .languageToggle {
+  margin: 0 15px;
+}
+.connectionsHeader .readerNavMenuCloseButton.circledX {
+  width: 20px;
+}
+.connectionsHeader .readerNavMenuCloseButton.circledX img {
+  height: 20px;
+  width: 20px;
+  vertical-align: middle;
+}
+.readerNavMenu.compare .navBlockDescription {
+  display: none;
+}
+.connectionsPanelHeader .languageToggle img {
+  vertical-align: middle;
+  margin-top: -2px;
+}
+.textList {
+  width: 100%;
+  height: 54%;
+  bottom: 0;
+  left: 0;
+  position: absolute;
+  margin: 0 auto;
+  background-color: #fbfbfa;
+}
+.textList.marginless .texts,
+.textList.fullPanel.marginless .texts {
+  padding: 0 0 80px 0;
+}
+.textList.fullPanel {
+  /* No padding-top here. It used to reserve 60px for `.textListTop`, an
+     absolutely-positioned in-panel header that nothing renders any more -- the
+     panel's real header is a sibling above this scroll area. The reservation
+     left a dead band in the panel's own background colour at the top of the
+     scroller, which clipped passages mid-line as they scrolled past it. */
+  height: 100%;
+  box-sizing: border-box;
+}
+.textList .texts {
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  overflow-y: scroll;
+  -webkit-overflow-scrolling: touch;
+}
+.textList .texts .contentInner {
+  max-width: 660px;
+  margin: 0 auto;
+}
+/* The side panel is ~820px wide, so the 660px centred column above left ~70px
+   of dead gutter down its left edge and pushed every row 42px right of the
+   panel header's title. In a panel this narrow the column should fill it, with
+   the same inset the header uses. */
+.textList.fullPanel .texts .contentInner {
+  max-width: none;
+  margin: 0;
+  padding: 0 30px;
+}
+.textList .texts {
+  padding: 30px 30px 80px 30px;
+}
+.textList.fullPanel .texts {
+  padding: 40px 40px 80px 40px;
+}
+.dark .textList {
+  background-color: var(--black-bg, #333331);
+}
+.gridBox {
+  width: 100%;
+  background-color: transparent;
+}
+.gridBox .gridBoxRow {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.gridBox .gridBoxItem {
+  flex: 1;
+
+  /* HACK: overflow hidden will hide any box shadow beneath (b/c overflow cuts off at padding-box) can get around this by increasing padding-box and decreasing margin-box. see here https://stackoverflow.com/questions/33949013/css-overflow-hidden-cuts-shadow*/
+  display: flex;
+  flex-direction: column;
+  padding: 5px;
+}
+.gridBox .gridBoxItem.placeholder {
+  visibility: hidden;
+}
+.gridBox .gridBoxItem:first-child {
+  padding-inline-start: 0;
+  margin-inline-start: 0;
+}
+.gridBox .gridBoxItem:last-child {
+  padding-inline-end: 0;
+  margin-inline-end: 0;
+}
+.dark .filterSet td {
+  border-color: var(--black-line, #555);
+}
+.filterSet td.empty {
+  border-left: 1px solid transparent;
+  border-right: 1px solid transparent;
+}
+.topFilters {
+  text-transform: none;
+}
+.dark .topFilters {
+  background-color: var(--black-surface, #2d2d2b);
+  border-bottom: 1px solid var(--black-line, #444);
+}
+.textList.fullPanel .topFilters {
+  margin: 0;
+  border-top: 8px solid transparent;
+  padding: 6px 22px 5px;
+  background-color: #ededed;
+}
+.topFilters .textFilter {
+  color: #999;
+  display: inline-block;
+  padding: 16px 8px;
+}
+.topFilters .textFilter.on {
+  color: black;
+}
+.dark .topFilters .textFilter {
+  color: #bbb;
+}
+.topFilters .textFilter > div {
+  display: table-cell;
+  vertical-align: middle;
+}
+.textList.fullPanel .recentFilterSet {
+  margin: 0 0 12px 0;
+}
+.textList .recentFilterSet .textFilter,
+.connectionsPanelHeader .recentFilterSet.topFilters .textFilter {
+  display: inline-block;
+  padding: 0;
+  margin: 6px 14px;
+  background-color: transparent;
+  color: #999999;
+  border-bottom: 4px solid #cccccc;
+  margin-inline-start: 0;
+}
+/* Dark mode: category title pill in related texts */
+body.dark .textList .recentFilterSet .textFilter,
+body.dark .connectionsPanelHeader .recentFilterSet.topFilters .textFilter {
+  color: #bbbbbb;
+  border-bottom-color: var(--black-line, #555555);
+}
+.connectionsPanelHeader .recentFilterSet.topFilters .textFilter {
+  margin: 18px;
+  margin-inline-end: 14px;
+  margin-inline-start: 0;
+}
+.textList .recentFilterSet .textFilter.on,
+.connectionsPanelHeader .recentFilterSet.topFilters .textFilter.on {
+  color: #000000;
+  border-bottom-color: var(--category-color);
+}
+body.dark .textList .recentFilterSet .textFilter.on,
+body.dark .connectionsPanelHeader .recentFilterSet.topFilters .textFilter.on {
+  color: #ffffff;
+}
+.recentFilterSet.filterSet .textFilter,
+.recentFilterSet.filterSet .textFilter span {
+  font-family:
+    'HebrewInEnglish Serif Font', 'adobe-garamond-pro', var(--font-crimson-text), Georgia, serif;
+}
+.hebrew .textList .recentFilterSet.filterSet {
+  direction: rtl;
+}
+.topFiltersInner {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+.textList.fullPanel .topFiltersInner {
+  white-space: normal;
+}
+.categoryFilter {
+  margin: 19px 34px;
+  font-size: 18px;
+  cursor: pointer;
+  line-height: 21.6px;
+  color: #000;
+  -webkit-tap-hightlight-color: rgba(
+    0,
+    0,
+    0,
+    0
+  ); /* pulled from common.css; should apply more broadly? */
+}
+.categoryFilter:not(.withBooks) .filterInner:before {
+  min-width: 18px;
+  width: 18px;
+  height: 16px;
+  content: '';
+  -webkit-mask: url('/static/img/connection-book.svg') no-repeat;
+  mask: url('/static/img/connection-book.svg') no-repeat;
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  line-height: 25px;
+  /**transform: scale(0.95);*/
+  display: inline-block;
+  background-color: var(--category-color);
+}
+.connectionsPanel .toolsButton.more {
+  color: #666666;
+}
+
+.connectionsPanel .topToolsButtons {
+  margin-top: 30px;
+}
+.connectionsPanel .topToolsButtons .toolsButton {
+  display: inline-flex;
+  align-items: center;
+}
+.connectionsPanel .topToolsButtons .toolsButton .toolsButtonIcon {
+  font-size: 22px;
+  width: 22px;
+  margin-top: 0;
+}
+.connectionsPanel .topToolsButtons .toolsButtonText {
+  position: static;
+}
+.categoryFilter:not(.withBooks) .filterText {
+  margin-inline-start: 15px;
+  margin-inline-end: auto;
+}
+.textFilter {
+  padding: 19px 0px;
+  font-size: 18px;
+  line-height: 1.2;
+  display: block;
+  cursor: pointer;
+  color: #333;
+  margin-inline-start: 34px;
+  margin-inline-end: 34px;
+}
+.connectionsCount {
+  color: #666;
+  font-size: 16px;
+  font-weight: lighter;
+  letter-spacing: 1px;
+  font-family: var(--font-roboto), 'Helvetica Neue', 'Helvetica', sans-serif;
+  unicode-bidi: isolate;
+}
+.filterInner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.categoryFilterGroup a:hover {
+  text-decoration: none;
+}
+.categoryFilterGroup .textFilter {
+  border-bottom: 1px solid #e5e5e5;
+}
+.categoryFilterGroup :first-child .textFilter {
+  border-top: 1px solid #e5e5e5;
+}
+.categoryFilter.on,
+.textFilter.on {
+  color: black;
+}
+.dark .categoryFilter.on,
+.dark .textFilter.on {
+  color: white;
+}
+.bilingual .textFilter .he,
+.bilingual .categoryFilter .he {
+  display: none;
+}
+.textList .texts {
+  position: relative;
+  background-color: #fbfbfa;
+}
+.dark .textList .texts {
+  background-color: var(--black-bg, #333331);
+}
+.textList .texts .textRange {
+  font-size: 1.8em;
+  padding-top: 16px;
+  margin-top: 12px;
+  position: relative;
+  cursor: text;
+}
+.textList .texts .textRange .segment {
+  cursor: text;
+}
+.textListTextRangeBox {
+  border-bottom: 1px solid #eee;
+}
+.textList .texts .textRange .title {
+  color: #999;
+}
+.dark .textList .texts .textRange .title {
+  color: #ddd;
+}
+.textRange .title {
+  display: flex;
+  justify-content: space-between;
+}
+.textRange .title .buttons {
+}
+.bilingual .textList .title .he {
+  display: none;
+}
+.textList .note {
+  padding: 0 0 24px 0;
+  display: flex;
+  flex-flow: column;
+}
+.textList .sheet + .sheet {
+  padding: 24px 0;
+  border-top: 1px solid #e6e5e6;
+}
+.textList .note .noteText {
+  font-size: 16px;
+}
+.textList .textListTextRangeBox + .sheet {
+  margin-top: 24px;
+}
+.slider {
+  -webkit-appearance: none;
+  height: 2px;
+  background: #4d4d4d;
+  outline: none;
+  opacity: 0.7;
+  width: 100%;
+}
+.slider:hover {
+  opacity: 5;
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4871bf;
+  cursor: pointer;
+}
+.slider::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4871bf;
+  cursor: pointer;
+}
+/* All the same stuff for IE */
+.slider::-ms-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4871bf;
+  cursor: pointer;
+}
+.manuscript .meta {
+  font-size: 13px;
+  color: #999;
+  margin-top: 5px;
+}
+
+.manuscript .meta span,
+.manuscript .meta a {
+  font-family: var(--font-roboto), sans-serif;
+  margin-top: 2px;
+}
+.manuscript {
+  border-bottom: 1px solid #dddddd;
+  margin: 29px 34px;
+  padding-bottom: 19px;
+  overflow-x: hidden;
+}
+
+.manuscript a {
+  color: inherit;
+}
+/*.manuscriptBorder {*/
+/*  border: 1px solid #dddddd;*/
+/*  position: absolute;*/
+/*  width: 292px;*/
+/*  height: 0px;*/
+/*  left: 830px;*/
+/*  top: 409px;*/
+/*}*/
+.textRange .numberLabel {
+  position: absolute;
+  top: 14px;
+}
+.english .textRange .numberLabel {
+  left: -24px;
+}
+.hebrew .textRange .numberLabel,
+.bilingual .textRange .numberLabel {
+  right: -30px;
+}
+.multiPanel .textRange .numberLabel {
+  display: none;
+}
+.readerPanel.bilingual .connectionsPanel .he {
+  display: none;
+}
+.connectionsPanel .connectionPanelSectionHeader {
+  margin-inline-start: 34px;
+  margin-inline-end: 34px;
+  margin-top: 30px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #cccccc;
+  padding-bottom: 13px;
+}
+.connectionsPanel .connectionPanelSectionHeader .connectionPanelSectionHeaderInner {
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0em;
+  text-align: justified;
+  color: #666666;
+  text-transform: uppercase;
+}
+.textListTextRangeBox {
+  position: relative;
+}
+
+.textListTextRangeBox .textRange {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.textListTextRangeBox .connection-buttons {
+  margin-bottom: 28px;
+  display: flex;
+  align-items: flex-start;
+  align-content: flex-start;
+}
+.textListTextRangeBox .connection-row {
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  align-content: flex-start;
+}
+.connection-row .connection-separator,
+.connection-buttons .connection-separator {
+  display: inline-block;
+  width: 1px;
+  height: 14px; /* short divider */
+  background-color: var(--light-grey);
+  margin: 0 10px; /* default spacing */
+  align-self: center;
+}
+
+/* Extra padding to the pills side when used in the combined row */
+.connection-row .connection-separator {
+  margin-inline-end: 16px; /* a bit more space before pills */
+}
+
+/* Related source pills (Human / AI) */
+.related-pills {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 0 0 8px 0; /* extra spacing above author/title */
+}
+.related-pill {
+  display: inline-block;
+  font-size: 12px;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  color: #666;
+  border: 1px solid #e6e6e6; /* light grey outline */
+  background: inherit; /* match side panel background */
+  font-family: var(--english-sans-serif-font-family);
+  font-weight: 500;
+}
+.dark .related-pill {
+  color: #ddd;
+  border-color: var(--black-line, #555);
+  background: inherit;
+}
+.related-pill.pill-human {
+}
+.related-pill.pill-ai {
+}
+.connection-buttons .connection-button {
+  font-style: normal;
+  font-weight: normal;
+  font-size: 13px;
+  line-height: 15px;
+  color: #999999;
+  margin-inline-end: 15px;
+  text-decoration: none;
+  cursor: pointer;
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+}
+.connection-buttons .connection-button span {
+  text-align: initial;
+}
+.connection-buttons .connection-button .int-en {
+  font-family: var(--font-roboto), 'Helvetica Neue', 'Helvetica', sans-serif;
+}
+.connection-buttons .connection-button::before {
+  display: block;
+  content: ' ';
+  background-size: 15px 15px;
+  background-repeat: no-repeat;
+  height: 15px;
+  width: 15px;
+  margin-inline-end: 5px;
+}
+.connection-buttons .connection-button.no-before::before {
+  content: none;
+  display: none;
+}
+.connection-buttons .panel-open-link::before {
+  background-image: url('/static/icons/open-panel.svg');
+}
+
+.toolsButtonContainer {
+  display: flex;
+  justify-content: flex-start;
+  color: #000;
+  /*border-top: 1px solid #E5E5E5;*/
+  cursor: pointer;
+  font-size: 16px;
+  letter-spacing: 1px;
+  margin: 20px 34px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.toolsButtonContainer .toolsButtonText {
+  position: relative;
+  top: 1.5px;
+}
+
+.toolsButton {
+  background: none;
+  padding: 0;
+  border: 0px;
+  flex: 1 1 auto;
+}
+.toolsButton .toolsButtonText .connectionsCount::before {
+  content: ' ';
+}
+.toolsButton:hover {
+  text-decoration: none;
+  color: inherit;
+}
+.toolsButton.systemTypeface .toolsButtonText span.int-en,
+.toolsButton.systemTypeface .toolsButtonText span.en {
+  font-family: var(--font-roboto), 'Helvetica Neue', 'Helvetica', sans-serif;
+}
+.toolsButton.systemTypeface .toolsButtonText span.he {
+  font-family: var(--font-heebo), var(--font-roboto), 'Helvetica Neue', 'Helvetica', sans-serif;
+}
+.toolsButton .toolsButtonIcon {
+  color: #999;
+  font-size: 20px;
+  width: 20px;
+  margin-top: -1px;
+}
+.toolsButton img.toolsButtonIcon {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+.toolsButton .toolsButtonText {
+  margin-inline-start: 15px;
+}
+.connectionsPanel textarea.noteText {
+  width: 100%;
+  min-height: 100px;
+  border: none;
+  border-radius: 7px;
+  padding: 20px 25px;
+  box-sizing: border-box;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  font-size: 18px;
+  font-family: 'adobe-garamond-pro', var(--font-crimson-text), Georgia, serif;
+  margin-bottom: 10px;
+}
+.connectionsPanel .line {
+  width: 100%;
+  border-bottom: 1px solid #ccc;
+  margin: 40px 0;
+}
+.connectionsPanel.textList .note {
+  padding: 30px 0;
+  position: relative;
+}
+.connectionsPanel.textList .note {
+  border-top: 1px solid #e6e5e6;
+}
+.connectionsPanel.textList .note:first-child {
+  border-top: none;
+}
+.update {
+  position: relative;
+}
+@keyframes lds-ring {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.button {
+  display: inline-block;
+  color: white;
+  background-color: var(--churchwritings-blue);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  border-radius: 6px;
+  padding: 16px 30px;
+  margin: 0 2px 6px 2px;
+  cursor: pointer;
+  font-size: 16px;
+  box-sizing: border-box;
+  line-height: 19px;
+  text-align: center;
+  --english-font: var(--english-sans-serif-font-family);
+  --hebrew-font: var(--hebrew-sans-serif-font-family);
+  border: none;
+}
+.button.disabled {
+  border: 1px solid var(--light-grey);
+  background-color: var(--lightest-grey);
+  font-size: 16px;
+  line-height: 19px;
+  text-align: center;
+  color: var(--medium-grey);
+  box-shadow: none;
+}
+.button.disabled:hover {
+  color: var(--medium-grey);
+  cursor: initial;
+}
+a.button {
+  color: white;
+}
+.button:hover,
+a.button:hover {
+  color: white;
+  text-decoration: none;
+}
+.button.white {
+  background-color: white;
+  color: #333;
+}
+a.button.white {
+  color: var(--dark-grey);
+}
+.button.grey {
+  background-color: var(--lighter-grey);
+  color: var(--dark-grey);
+  box-shadow: none;
+  border: none;
+}
+a.button.mini {
+  padding: 5px;
+  font-size: 0.8em;
+}
+.button.transparent {
+  color: #666;
+  background-color: transparent;
+  border: 1px solid transparent;
+}
+a .button:hover {
+  text-decoration: none;
+}
+.reactMarkdown a {
+  color: var(--commentary-blue);
+}
+.button.small {
+  padding: 10px 14px;
+  width: -moz-fit-content;
+  width: fit-content;
+  font-size: medium;
+}
+.headerWithAdminButtons {
+  display: flex;
+  position: relative;
+  flex: 1;
+}
+
+.button .buttonIcon {
+  margin-inline-end: 7px;
+  vertical-align: middle;
+}
+.button.small .buttonIcon {
+  height: 14px;
+  width: 14px;
+  margin-top: -3px;
+}
+.entry + .entry {
+  padding-top: 10px;
+}
+/* Reduntant given above `inset-inline-start` rule, but not standard on all browsers yet
+RMN: 2021-04-22 */
+.note a {
+  color: #333;
+  text-decoration: underline;
+}
+.dropdown {
+  position: relative;
+}
+.dropdown .dropdownMain {
+  background: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  border-radius: 7px;
+  padding: 16px 22px;
+  font-size: 16px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  line-height: 19px;
+  color: var(--dark-grey);
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row;
+}
+.dropdown .dropdownMain.selected {
+  color: var(--selected-option);
+}
+.dropdown .dropdownList .dropdownOption {
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0 22px;
+  margin: 26px 0;
+  border: none;
+  color: var(--dark-grey);
+  font-style: normal;
+  font-weight: normal;
+  font-size: 16px;
+  line-height: 19px;
+}
+.dropdown .dropdownListBox {
+  position: absolute;
+  z-index: 1;
+  margin-top: -14px;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  background: white;
+  border-bottom-left-radius: 7px;
+  border-bottom-right-radius: 7px;
+}
+.dropdown .dropdownList {
+  color: #999;
+  background-color: white;
+  box-sizing: border-box;
+  padding: 0;
+  max-height: 250px;
+  overflow-x: hidden;
+  overflow-y: scroll;
+  border-bottom-left-radius: 7px;
+  border-bottom-right-radius: 7px;
+}
+.dropdown .dropdownList .dropdownOption.selected {
+  color: var(--selected-option);
+}
+#footer {
+  background-color: white;
+  border-top: 1px solid #f4f4f4;
+  overflow: hidden;
+  padding: 18px 40px 70px 40px;
+  text-align: left;
+  color: #999;
+}
+#footer a {
+  display: block;
+  color: #666;
+}
+#footerInner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+#footer .section {
+  display: inline-block;
+  vertical-align: top;
+  width: 200px;
+  margin: 20px 0;
+}
+.interface-english #footer .section {
+  text-align: left;
+}
+#footer .section .header {
+  color: #000;
+  margin-bottom: 18px;
+  font-weight: normal;
+  font-size: 16px;
+}
+#footer .section.last {
+  float: right;
+  text-align: right;
+}
+#footer .section a {
+  font-size: 16px;
+  margin: 2px 0;
+}
+#footer .fa {
+  margin: 0 3px;
+}
+#footer .header.connect {
+  text-transform: uppercase;
+}
+#footer .section.connect a {
+  display: inline;
+  margin: 0 4px;
+}
+#footer .section.connect .socialLinks a {
+  color: #666;
+}
+#footer #socialButtons {
+  margin-bottom: 6px;
+}
+#footer #facebookButton {
+  display: inline-block;
+  vertical-align: top;
+}
+#footer #twitterButton {
+  display: inline-block;
+  vertical-align: top;
+  margin-left: 4px;
+}
+
+/* Sheets */
+.bookMetaDataBox {
+  margin: 40px auto;
+  text-align: center;
+}
+#sheet .outside h1 {
+  font-weight: 400;
+  font-size: var(--serif-h3-font-size);
+  text-align: center;
+  margin-top: 45px;
+  margin-bottom: 30px;
+}
+
+.segmented .forceBlockHighlight {
+  display: block !important;
+}
+
+.continuous .forceBlockHighlight {
+  display: inline !important;
+}
+/* Make the outer wrapper a flex row, top-aligned (segmented only) */
+.segmented .segment {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+}
+
+/* Left number should never shrink vertically or wrap oddly (segmented only) */
+.segmented .segmentNumber {
+  flex-shrink: 0;
+}
+
+/* The “bubble” around each sentence (segmented only) */
+/* Keep default inline from earlier rules */
+
+/* This forces the background highlight to appear as a block */
+/* .forceBlockHighlight {
+  display: block !important;
+} */
+
+/* If you want to tweak padding/margins on the right-hand dot (segmented only) */
+.segmented .linkCount {
+  flex-shrink: 0;
+}
+
+/* linkCountDot inherits default styles above */
+.tab-view .tab-list {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+}
+.tab-view .tab-list .tab {
+  font-size: 16px;
+  color: black;
+  text-align: center;
+  padding: 10px 0;
+  margin: 0;
+  margin-inline-end: 30px;
+  cursor: pointer;
+}
+.tab-view .tab-list .tabButtonReset {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+.bookChapterTabs .tab-list {
+  gap: 24px;
+}
+.bookChapterTabs .tab-list > div {
+  margin: 0;
+}
+.tab-view.largeTabs.bookChapterTabs .tab-list .tab {
+  margin-inline-end: 0;
+  font-size: 18px;
+}
+.bookChapterTabs .tab-list .tabButtonReset {
+  width: auto;
+}
+.tab-view .tab-list .tab a {
+  color: inherit;
+}
+.tab-view .tab-list .tab a:hover {
+  text-decoration: none;
+}
+.tab-view .tab-list .active .tab {
+  border-bottom: 4px solid #ccc;
+}
+.tab-view .tab-list .tab img {
+  width: 18px;
+  height: 18px;
+  margin: 0 10px 0 0;
+  top: 2px;
+  position: relative;
+}
+.tab-view .tab-list .tab.filter,
+.tab-view.largeTabs .tab-list .tab.filter {
+  font-size: 16px;
+  margin: 0;
+  padding: 6px 9px;
+  border: 1px solid #ededec;
+  background-color: #ededec;
+  border-radius: 6px;
+}
+.tab-view .tab-list .tab.filter.open {
+  background-color: inherit;
+}
+.tab-view .tab-list .tab.filter img {
+  margin: 0 0 1px 6px;
+  width: 12px;
+  height: 12px;
+}
+.tab-list :not(.active) .tab,
+.tab-list :not(.active) .tab a {
+  color: #666;
+}
+.tab-view.largeTabs .tab-list {
+  border-bottom: 1px solid #ccc;
+  margin-bottom: 18px;
+}
+.tab-view.largeTabs .tab-list .tab {
+  font-size: 22px;
+}
+.tab-view.largeTabs .tab-list .active .tab {
+  border-bottom: 4px solid var(--light-grey);
+}
+@media (max-width: 540px) {
+  .tab-view .tab-list {
+    flex-wrap: wrap;
+  }
+}
+/*Tooltip text container*/
+/*Triggering the transition*/
+/* .mainColumn a:not(.button) {
+  color: #000;
+} */
+.bold {
+  font-weight: bold; /* because apparently it isn't recommended to use <b> or <strong> to style thing https://developer.mozilla.org/en-US/docs/Web/HTML/Element/strong#usage_notes */
+}
+/* start css code for loading bezel */
+
+.chat {
+  bottom: 0;
+  right: 0;
+  overflow: hidden;
+  min-height: 300px;
+  max-height: 300px;
+  display: flex;
+  flex-direction: column;
+  padding-top: 20px;
+  margin: 10px 30px 20px;
+  border-top: 1px solid #999999;
+}
+
+@-webkit-keyframes load5 {
+  0%,
+  100% {
+    box-shadow:
+      0 -2.6em 0 0 #ffffff,
+      1.8em -1.8em 0 0 rgba(0, 0, 0, 0.2),
+      2.5em 0 0 0 rgba(0, 0, 0, 0.2),
+      1.75em 1.75em 0 0 rgba(0, 0, 0, 0.2),
+      0 2.5em 0 0 rgba(0, 0, 0, 0.2),
+      -1.8em 1.8em 0 0 rgba(0, 0, 0, 0.2),
+      -2.6em 0 0 0 rgba(0, 0, 0, 0.5),
+      -1.8em -1.8em 0 0 rgba(0, 0, 0, 0.7);
+  }
+  12.5% {
+    box-shadow:
+      0 -2.6em 0 0 rgba(0, 0, 0, 0.7),
+      1.8em -1.8em 0 0 #ffffff,
+      2.5em 0 0 0 rgba(0, 0, 0, 0.2),
+      1.75em 1.75em 0 0 rgba(0, 0, 0, 0.2),
+      0 2.5em 0 0 rgba(0, 0, 0, 0.2),
+      -1.8em 1.8em 0 0 rgba(0, 0, 0, 0.2),
+      -2.6em 0 0 0 rgba(0, 0, 0, 0.2),
+      -1.8em -1.8em 0 0 rgba(0, 0, 0, 0.5);
+  }
+  25% {
+    box-shadow:
+      0 -2.6em 0 0 rgba(0, 0, 0, 0.5),
+      1.8em -1.8em 0 0 rgba(0, 0, 0, 0.7),
+      2.5em 0 0 0 #ffffff,
+      1.75em 1.75em 0 0 rgba(0, 0, 0, 0.2),
+      0 2.5em 0 0 rgba(0, 0, 0, 0.2),
+      -1.8em 1.8em 0 0 rgba(0, 0, 0, 0.2),
+      -2.6em 0 0 0 rgba(0, 0, 0, 0.2),
+      -1.8em -1.8em 0 0 rgba(0, 0, 0, 0.2);
+  }
+  37.5% {
+    box-shadow:
+      0 -2.6em 0 0 rgba(0, 0, 0, 0.2),
+      1.8em -1.8em 0 0 rgba(0, 0, 0, 0.5),
+      2.5em 0 0 0 rgba(0, 0, 0, 0.7),
+      1.75em 1.75em 0 0 #ffffff,
+      0 2.5em 0 0 rgba(0, 0, 0, 0.2),
+      -1.8em 1.8em 0 0 rgba(0, 0, 0, 0.2),
+      -2.6em 0 0 0 rgba(0, 0, 0, 0.2),
+      -1.8em -1.8em 0 0 rgba(0, 0, 0, 0.2);
+  }
+  50% {
+    box-shadow:
+      0 -2.6em 0 0 rgba(0, 0, 0, 0.2),
+      1.8em -1.8em 0 0 rgba(0, 0, 0, 0.2),
+      2.5em 0 0 0 rgba(0, 0, 0, 0.5),
+      1.75em 1.75em 0 0 rgba(0, 0, 0, 0.7),
+      0 2.5em 0 0 #ffffff,
+      -1.8em 1.8em 0 0 rgba(0, 0, 0, 0.2),
+      -2.6em 0 0 0 rgba(0, 0, 0, 0.2),
+      -1.8em -1.8em 0 0 rgba(0, 0, 0, 0.2);
+  }
+  62.5% {
+    box-shadow:
+      0 -2.6em 0 0 rgba(0, 0, 0, 0.2),
+      1.8em -1.8em 0 0 rgba(0, 0, 0, 0.2),
+      2.5em 0 0 0 rgba(0, 0, 0, 0.2),
+      1.75em 1.75em 0 0 rgba(0, 0, 0, 0.5),
+      0 2.5em 0 0 rgba(0, 0, 0, 0.7),
+      -1.8em 1.8em 0 0 #ffffff,
+      -2.6em 0 0 0 rgba(0, 0, 0, 0.2),
+      -1.8em -1.8em 0 0 rgba(0, 0, 0, 0.2);
+  }
+  75% {
+    box-shadow:
+      0 -2.6em 0 0 rgba(0, 0, 0, 0.2),
+      1.8em -1.8em 0 0 rgba(0, 0, 0, 0.2),
+      2.5em 0 0 0 rgba(0, 0, 0, 0.2),
+      1.75em 1.75em 0 0 rgba(0, 0, 0, 0.2),
+      0 2.5em 0 0 rgba(0, 0, 0, 0.5),
+      -1.8em 1.8em 0 0 rgba(0, 0, 0, 0.7),
+      -2.6em 0 0 0 #ffffff,
+      -1.8em -1.8em 0 0 rgba(0, 0, 0, 0.2);
+  }
+  87.5% {
+    box-shadow:
+      0 -2.6em 0 0 rgba(0, 0, 0, 0.2),
+      1.8em -1.8em 0 0 rgba(0, 0, 0, 0.2),
+      2.5em 0 0 0 rgba(0, 0, 0, 0.2),
+      1.75em 1.75em 0 0 rgba(0, 0, 0, 0.2),
+      0 2.5em 0 0 rgba(0, 0, 0, 0.2),
+      -1.8em 1.8em 0 0 rgba(0, 0, 0, 0.5),
+      -2.6em 0 0 0 rgba(0, 0, 0, 0.7),
+      -1.8em -1.8em 0 0 #fff;
+  }
+}
+@keyframes load5 {
+  0%,
+  100% {
+    box-shadow:
+      0 -2.6em 0 0 #ffffff,
+      1.8em -1.8em 0 0 rgba(0, 0, 0, 0.2),
+      2.5em 0 0 0 rgba(0, 0, 0, 0.2),
+      1.75em 1.75em 0 0 rgba(0, 0, 0, 0.2),
+      0 2.5em 0 0 rgba(0, 0, 0, 0.2),
+      -1.8em 1.8em 0 0 rgba(0, 0, 0, 0.2),
+      -2.6em 0 0 0 rgba(0, 0, 0, 0.5),
+      -1.8em -1.8em 0 0 rgba(0, 0, 0, 0.7);
+  }
+  12.5% {
+    box-shadow:
+      0 -2.6em 0 0 rgba(0, 0, 0, 0.7),
+      1.8em -1.8em 0 0 #ffffff,
+      2.5em 0 0 0 rgba(0, 0, 0, 0.2),
+      1.75em 1.75em 0 0 rgba(0, 0, 0, 0.2),
+      0 2.5em 0 0 rgba(0, 0, 0, 0.2),
+      -1.8em 1.8em 0 0 rgba(0, 0, 0, 0.2),
+      -2.6em 0 0 0 rgba(0, 0, 0, 0.2),
+      -1.8em -1.8em 0 0 rgba(0, 0, 0, 0.5);
+  }
+  25% {
+    box-shadow:
+      0 -2.6em 0 0 rgba(0, 0, 0, 0.5),
+      1.8em -1.8em 0 0 rgba(0, 0, 0, 0.7),
+      2.5em 0 0 0 #ffffff,
+      1.75em 1.75em 0 0 rgba(0, 0, 0, 0.2),
+      0 2.5em 0 0 rgba(0, 0, 0, 0.2),
+      -1.8em 1.8em 0 0 rgba(0, 0, 0, 0.2),
+      -2.6em 0 0 0 rgba(0, 0, 0, 0.2),
+      -1.8em -1.8em 0 0 rgba(0, 0, 0, 0.2);
+  }
+  37.5% {
+    box-shadow:
+      0 -2.6em 0 0 rgba(0, 0, 0, 0.2),
+      1.8em -1.8em 0 0 rgba(0, 0, 0, 0.5),
+      2.5em 0 0 0 rgba(0, 0, 0, 0.7),
+      1.75em 1.75em 0 0 #ffffff,
+      0 2.5em 0 0 rgba(0, 0, 0, 0.2),
+      -1.8em 1.8em 0 0 rgba(0, 0, 0, 0.2),
+      -2.6em 0 0 0 rgba(0, 0, 0, 0.2),
+      -1.8em -1.8em 0 0 rgba(0, 0, 0, 0.2);
+  }
+  50% {
+    box-shadow:
+      0 -2.6em 0 0 rgba(0, 0, 0, 0.2),
+      1.8em -1.8em 0 0 rgba(0, 0, 0, 0.2),
+      2.5em 0 0 0 rgba(0, 0, 0, 0.5),
+      1.75em 1.75em 0 0 rgba(0, 0, 0, 0.7),
+      0 2.5em 0 0 #ffffff,
+      -1.8em 1.8em 0 0 rgba(0, 0, 0, 0.2),
+      -2.6em 0 0 0 rgba(0, 0, 0, 0.2),
+      -1.8em -1.8em 0 0 rgba(0, 0, 0, 0.2);
+  }
+  62.5% {
+    box-shadow:
+      0 -2.6em 0 0 rgba(0, 0, 0, 0.2),
+      1.8em -1.8em 0 0 rgba(0, 0, 0, 0.2),
+      2.5em 0 0 0 rgba(0, 0, 0, 0.2),
+      1.75em 1.75em 0 0 rgba(0, 0, 0, 0.5),
+      0 2.5em 0 0 rgba(0, 0, 0, 0.7),
+      -1.8em 1.8em 0 0 #ffffff,
+      -2.6em 0 0 0 rgba(0, 0, 0, 0.2),
+      -1.8em -1.8em 0 0 rgba(0, 0, 0, 0.2);
+  }
+  75% {
+    box-shadow:
+      0 -2.6em 0 0 rgba(0, 0, 0, 0.2),
+      1.8em -1.8em 0 0 rgba(0, 0, 0, 0.2),
+      2.5em 0 0 0 rgba(0, 0, 0, 0.2),
+      1.75em 1.75em 0 0 rgba(0, 0, 0, 0.2),
+      0 2.5em 0 0 rgba(0, 0, 0, 0.5),
+      -1.8em 1.8em 0 0 rgba(0, 0, 0, 0.7),
+      -2.6em 0 0 0 #ffffff,
+      -1.8em -1.8em 0 0 rgba(0, 0, 0, 0.2);
+  }
+  87.5% {
+    box-shadow:
+      0 -2.6em 0 0 rgba(0, 0, 0, 0.2),
+      1.8em -1.8em 0 0 rgba(0, 0, 0, 0.2),
+      2.5em 0 0 0 rgba(0, 0, 0, 0.2),
+      1.75em 1.75em 0 0 rgba(0, 0, 0, 0.2),
+      0 2.5em 0 0 rgba(0, 0, 0, 0.2),
+      -1.8em 1.8em 0 0 rgba(0, 0, 0, 0.5),
+      -2.6em 0 0 0 rgba(0, 0, 0, 0.7),
+      -1.8em -1.8em 0 0 #fff;
+  }
+}
+/* end css code for loading bezel */
+.readerPanel.markers-none .segment .segmentNumber,
+.readerPanel.markers-none .segment .linkCount,
+.readerPanel.markers-none .segmentNumber,
+.readerPanel.markers-none .linkCount {
+  display: none !important;
+}
+
+.readerPanel.markers-numbers-only .segment .linkCount,
+.readerPanel.markers-numbers-only .linkCount {
+  display: none !important;
+}
+
+/* --- Dark Mode: Side Panel Tweaks --- */
+/* Ensure side panel list area and text are readable in dark mode */
+body.dark .textList {
+  background-color: var(--black-bg, #333331);
+}
+body.dark .textList .texts {
+  color: #eaeaea;
+}
+
+/* Section header and divider */
+body.dark .connectionsPanel .connectionPanelSectionHeader {
+  border-bottom-color: var(--black-line, #555);
+}
+body.dark .connectionsPanel .connectionPanelSectionHeader .connectionPanelSectionHeaderInner {
+  color: #bdbdbd;
+}
+
+/* Category rows and counts */
+body.dark .categoryFilter {
+  color: #f1f1f1;
+}
+body.dark .connectionsCount {
+  color: #b0b0b0;
+}
+body.dark .categoryFilterGroup .textFilter {
+  border-bottom-color: var(--black-line, #555);
+}
+body.dark .categoryFilterGroup :first-child .textFilter {
+  border-top-color: var(--black-line, #555);
+}
+
+/* Card/list item separators */
+body.dark .textListTextRangeBox {
+  border-bottom-color: var(--black-line, #555);
+}
+
+/* Action links and icons */
+body.dark .connection-buttons {
+  color: #cfcfcf;
+}
+body.dark .connection-buttons .connection-button {
+  color: #cfcfcf;
+}
+body.dark .connection-buttons .connection-button:hover {
+  color: #ffffff;
+}
+
+/* Tools top row */
+body.dark .toolsButtonContainer {
+  color: #dddddd;
+}
+
+/* Side panel highlights refresh */
+.sideHighlightsBlock {
+  margin: 0 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sideHighlightsCreateButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  border: 1px dashed #d9d9d9;
+  background: #fafafa;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #111;
+  font-family: var(--english-sans-serif-font-family);
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+.sideHighlightsCreateButton:hover {
+  background: #f2f2f2;
+  border-color: #cfcfcf;
+}
+.sideHighlightsCreateIcon {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid #e2e2e2;
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #111;
+}
+.sideHighlightsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.sideHighlightStyleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 8px 0;
+  border-radius: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  color: #111;
+  font-family: var(--english-sans-serif-font-family);
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.sideHighlightStyleRow:hover {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.sideHighlightStyleRow:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+.sideHighlightStyleRow:last-child {
+  border-bottom: none;
+}
+.sideHighlightStyleRow--skeleton {
+  cursor: default;
+  pointer-events: none;
+}
+.sideHighlightStyleLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+.sideHighlightStyleCount {
+  font-size: 12px;
+  font-weight: 600;
+  color: #555;
+  background: #f2f2f2;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--english-sans-serif-font-family);
+}
+.sideHighlightStyleCount[data-empty='true'] {
+  color: #9aa0a6;
+  background: #f6f6f6;
+}
+.sideHighlightsEmptyState {
+  margin-top: 4px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  border: 1px dashed #e5e5e5;
+  border-radius: 12px;
+  color: #9aa0a6;
+}
+.sideHighlightsEmptyIcon {
+  color: #c0c4cc;
+  font-size: 28px;
+}
+.sideHighlightsEmptyText {
+  font-size: 13px;
+}
+.sideHighlightsEmptyButton {
+  border: 1px solid #bdbdbd;
+  background: #ffffff;
+  color: #333;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+.sideHighlightsEmptyButton:hover {
+  background: #f5f5f5;
+  border-color: #a9a9a9;
+}
+.sideHighlightsNotice {
+  margin: 0 24px;
+  color: #999;
+  font-size: 13px;
+}
+.sideHighlightHeader {
+  margin: 0 -24px 12px;
+  padding: 12px 24px 10px;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid #e5e5e5;
+  background: #fbfbfa;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sideHighlightHeader::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -100vw;
+  right: -100vw;
+  background: #fbfbfa;
+  z-index: -1;
+}
+.sideHighlightHeaderRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sideHighlightEditButton {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  color: #666;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
+}
+.sideHighlightEditButton:hover {
+  color: #111;
+  background: #f0f0f0;
+}
+.sideHighlightHeaderCount {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+.sideHighlightHeaderLabel {
+  flex: 1;
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.highlightsSearch {
+  margin: 0 0 12px;
+  width: 100%;
+}
+.highlightsSearchField {
+  position: relative;
+  width: 100%;
+  background: #ededec;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  padding: 8px 16px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+.highlightsSearchField:focus-within {
+  border-color: #111;
+  box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.08);
+}
+.highlightsSearchInput {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #111;
+  outline: none;
+  font-size: 14px;
+  line-height: 1.4;
+  font-family: var(--english-sans-serif-font-family);
+  padding: 4px 36px 4px 4px;
+  box-sizing: border-box;
+}
+.highlightsSearchInput::placeholder {
+  color: #9aa0a6;
+}
+.highlightsSearchIcon {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: #111;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.highlightsSearchIcon svg {
+  width: 18px;
+  height: 18px;
+}
+.sideHighlightSearch {
+  width: 100%;
+  margin-top: 10px;
+}
+.sideHighlightSearch .highlightsSearchField {
+  padding: 6px 14px;
+  min-height: 36px;
+}
+.sideHighlightSearch .highlightsSearchInput {
+  font-size: 12px;
+  padding: 4px 32px 4px 4px;
+}
+.sideHighlightSortChips > .MuiBox-root {
+  margin: 0 0 !important;
+}
+@media (max-width: 768px) {
+  .sideHighlightsCreateButton {
+    font-size: 16px;
+    padding: 12px 14px;
+  }
+  .sideHighlightsCreateIcon {
+    width: 34px;
+    height: 34px;
+  }
+  .sideHighlightsCreateIcon svg {
+    font-size: 22px !important;
+  }
+  .sideHighlightStyleRow {
+    font-size: 19px;
+    padding: 10px 0;
+  }
+  .sideHighlightHeaderLabel {
+    font-size: 22px;
+  }
+}
+.addPanelView {
+  padding: 12px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.addPanelSearch {
+  margin-top: 4px;
+}
+.readerNavCategoryMenu .categorySearch {
+  margin-bottom: 18px;
+}
+.categoryStickyControls {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 8px 0 12px;
+  background: #ffffff;
+  border-bottom: none;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.categoryStickyControls::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-bottom: none;
+  z-index: -1;
+}
+.categoryStickyControls .navTitle {
+  margin-bottom: 10px;
+}
+.categoryStickyControls + .category,
+.categoryStickyControls + .responsiveNBox,
+.categoryStickyControls + .sideHighlightsNotice,
+.bibleBookStickyControls + .bibleBookAccordionList,
+.bibleBookStickyControls + .sideHighlightsNotice {
+  padding-top: 14px;
+}
+@media (min-width: 701px) {
+  .categoryStickyControls {
+    border-bottom: none;
+    box-shadow: none;
+  }
+  .categoryStickyControls::before {
+    content: '';
+    top: -60px;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border-bottom: none;
+  }
+}
+.bibleBookPicker {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 28px;
+  width: 100%;
+  max-width: 100%;
+}
+.bibleBookStickyControls {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 8px 0 12px;
+  background: #ffffff;
+  border-bottom: none;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.bibleBookStickyControls::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-bottom: 1px solid #ededed;
+  z-index: -1;
+}
+@media (min-width: 701px) {
+  .bibleBookStickyControls {
+    border-bottom: 1px solid #ededed;
+    box-shadow: none;
+  }
+  .bibleBookStickyControls::before {
+    content: '';
+    top: -60px;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border-bottom: none;
+  }
+  .bibleBookStickyControls::after {
+    content: none;
+  }
+}
+.addPanelBibleStickyControls {
+  background: #fbfbfa;
+}
+.addPanelBibleStickyControls::before {
+  background: #fbfbfa;
+}
+@media (min-width: 701px) {
+  .addPanelBibleStickyControls::before {
+    background: #fbfbfa;
+  }
+}
+.bibleBookStickyTitle {
+  margin: 0 0 10px;
+  color: #666;
+  font-size: 22px;
+  font-weight: 500;
+  font-family: var(--english-sans-serif-font-family);
+  line-height: 1.25;
+}
+.bibleBookSearch {
+  margin-bottom: 10px;
+}
+.bibleBookTabsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 100%;
+}
+.bibleBookTabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+.bibleBookVersionTrigger {
+  flex: none;
+  color: var(--theme-text-muted, #666);
+  font-family: var(--english-sans-serif-font-family);
+  font-size: 13px;
+}
+.bibleBookTab {
+  appearance: none;
+  font-family: var(--english-sans-serif-font-family);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.52);
+  color: #324a6f;
+  padding: 8px 14px;
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(12, 27, 52, 0.05);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.bibleBookTab:hover {
+  border-color: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.64);
+}
+.bibleBookTab.active {
+  color: #ffffff;
+  border-color: rgba(24, 52, 93, 0.86);
+  background: #18345d;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 5px 14px rgba(24, 52, 93, 0.2);
+}
+.bibleBookAccordionList {
+  border-top: none;
+  width: 100%;
+  max-width: 100%;
+}
+.bibleBookTestamentNotice {
+  padding: 48px 12px;
+  text-align: center;
+  font-family: var(--english-serif-font-family);
+  font-size: 18px;
+  line-height: 1.5;
+  color: #1c1c1c;
+  opacity: 0.55;
+}
+body.dark .bibleBookTestamentNotice,
+:is(html.dark body) .bibleBookTestamentNotice {
+  color: #e8e8e8;
+}
+.bibleBookAccordionItem {
+  border-bottom: 1px solid #ededed;
+}
+.bibleBookAccordionToggle {
+  width: 100%;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 0;
+  cursor: pointer;
+  text-align: left;
+}
+.bibleBookAccordionTitle {
+  font-size: 22px;
+  line-height: 1.2;
+  font-family: var(--english-serif-font-family);
+  color: #1c1c1c;
+}
+.bibleBookAccordionChevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  line-height: 1;
+  color: #767676;
+  transition: transform 0.16s ease;
+}
+.bibleBookAccordionToggle.expanded .bibleBookAccordionChevron {
+  transform: rotate(90deg);
+}
+.bibleBookChapterGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(42px, 42px));
+  gap: 12px;
+  justify-content: flex-start;
+  padding: 0 0 14px;
+}
+.bibleBookChapterTile {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #e9e9e9;
+  border: 0;
+  border-radius: 8px;
+  color: #222;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    opacity 0.15s ease,
+    background-color 0.15s ease;
+}
+.bibleBookChapterTile:hover {
+  background-color: #dfdfdf;
+}
+.bibleBookChapterTile:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+body.dark .bibleBookTab {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #d2d8e1;
+}
+body.dark .bibleBookTab.active {
+  border-color: rgba(24, 52, 93, 0.9);
+  background: #18345d;
+  color: #ffffff;
+}
+body.dark .bibleBookStickyControls {
+  background: var(--black-bg, #333331);
+  border-bottom-color: var(--black-line, #2a2a2a);
+}
+body.dark .categoryStickyControls {
+  background: var(--black-bg, #333331);
+  border-bottom-color: var(--black-line, #2a2a2a);
+}
+body.dark .categoryStickyControls::before {
+  background: var(--black-bg, #333331);
+  border-bottom-color: var(--black-line, #2a2a2a);
+}
+body.dark .bibleBookStickyControls::before {
+  background: var(--black-bg, #333331);
+  border-bottom-color: var(--black-line, #2a2a2a);
+}
+@media (min-width: 701px) {
+  body.dark .categoryStickyControls {
+    border-bottom: 1px solid var(--black-line, #2a2a2a);
+    box-shadow: none;
+  }
+  body.dark .categoryStickyControls::before {
+    background: var(--black-bg, #333331);
+    border-bottom: none;
+  }
+  body.dark .bibleBookStickyControls {
+    border-bottom: 1px solid var(--black-line, #2a2a2a);
+    box-shadow: none;
+  }
+  body.dark .bibleBookStickyControls::before {
+    background: var(--black-bg, #333331);
+    border-bottom: none;
+  }
+  body.dark .bibleBookStickyControls::after {
+    content: none;
+  }
+}
+body.dark .bibleBookStickyTitle {
+  color: #f1f1f1;
+}
+body.dark .bibleBookAccordionList,
+body.dark .bibleBookAccordionItem {
+  border-color: var(--black-line, #2a2a2a);
+}
+body.dark .bibleBookAccordionTitle {
+  color: #f1f1f1;
+}
+body.dark .bibleBookAccordionChevron {
+  color: #a0a0a0;
+}
+body.dark .bibleBookChapterTile {
+  background: #f1f1f1;
+  color: #6b6b6b;
+}
+body.dark .bibleBookChapterTile:hover {
+  background: #e6e6e6;
+}
+.addPanelSearch .highlightsSearchField {
+  min-height: 34px;
+  padding: 6px 14px;
+}
+.addPanelSearch .highlightsSearchInput {
+  font-size: 11px;
+  padding: 2px 30px 2px 2px;
+}
+.addPanelSearch .highlightsSearchIcon {
+  right: 12px;
+}
+@media (max-width: 700px) {
+  .categorySearch .highlightsSearchInput {
+    font-size: 16px;
+  }
+}
+/* Chapter search on a book's landing page.
+
+   It sits under the tab rule and filters whichever tab is showing, so it is
+   page furniture rather than side-panel chrome: the `.addPanelSearch` sizing
+   above is tuned for a 400px panel and reads as a toy at this width. */
+.bookChapterSearch {
+  /* Generous space below so the field reads as a control for the list rather
+     than as the list's first row. */
+  margin: 16px 0 22px;
+}
+.bookChapterSearch .highlightsSearchField {
+  /* Full width of the chapter block, and shallower than the side-panel field:
+     at this width a 40px-tall pill looks like a form, not a filter. */
+  min-height: 34px;
+  padding: 4px 14px;
+}
+.bookChapterSearch .highlightsSearchInput {
+  font-size: 14px;
+  padding: 2px 34px 2px 2px;
+}
+.bookChapterSearch .highlightsSearchIcon {
+  right: 16px;
+}
+/* The chapter list scrolls inside itself, so the title, Start Reading, the
+   tab rule and the search field stay put while you hunt through 300 chapters.
+
+   `--book-toc-chrome` is the height of everything above the list. It is a
+   measured constant rather than a computed one because CSS cannot ask how far
+   down the page an element starts; the `min-height` floor is what keeps the
+   list usable if that estimate is off (a long title wrapping to two lines, a
+   short window), since being wrong here only changes how much list you see. */
+.fullBookPage .tocContent {
+  --book-toc-chrome: 470px;
+  max-height: calc(100vh - var(--book-toc-chrome));
+  min-height: 260px;
+  overflow-y: auto;
+  /* Don't hand the scroll to the page when the list hits its end. */
+  overscroll-behavior: contain;
+  padding-right: 8px;
+  /*
+   * A hairline scrollbar rather than the platform's.
+   *
+   * The default bar is a heavy grey slab running the height of the list, and
+   * next to a column of quiet chapter titles it is the loudest thing on the
+   * page. Thin, rounded, and on a transparent track it still says how far down
+   * the list you are without competing with it, and it darkens on hover so the
+   * grab target is obvious the moment you reach for it.
+   */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.16) transparent;
+}
+.fullBookPage .tocContent:hover {
+  scrollbar-color: rgba(0, 0, 0, 0.3) transparent;
+}
+/* Safari, and any Chrome old enough to ignore the standard properties above.
+   Browsers that honour `scrollbar-width` skip these entirely. */
+.fullBookPage .tocContent::-webkit-scrollbar {
+  width: 6px;
+}
+.fullBookPage .tocContent::-webkit-scrollbar-track {
+  background: transparent;
+}
+.fullBookPage .tocContent::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.16);
+  border-radius: 999px;
+}
+.fullBookPage .tocContent:hover::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.3);
+}
+@media (max-width: 700px) {
+  /* One scrolling surface on touch: nested scroll areas are hard to aim at. */
+  .fullBookPage .tocContent {
+    max-height: none;
+    min-height: 0;
+    overflow-y: visible;
+    padding-right: 0;
+  }
+}
+.bookChapterSearchEmpty {
+  padding: 24px 0 8px;
+  color: #666;
+  font-size: 14px;
+}
+@media (max-width: 700px) {
+  /* 16px keeps iOS from zooming the page when the field takes focus. */
+  .bookChapterSearch .highlightsSearchInput {
+    font-size: 16px;
+  }
+}
+
+.addPanelGrid {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.addPanelGrid .gridBoxRow {
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 0;
+}
+.addPanelGrid .gridBoxItem {
+  padding: 0;
+  width: 100%;
+}
+.addPanelContext {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.addPanelContextTitle {
+  font-size: 28px;
+  line-height: 1.15;
+  color: #111;
+  font-family: var(--english-serif-font-family);
+}
+.addPanelContextSubtitle {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9a9a9a;
+  font-family: var(--english-serif-font-family);
+}
+.addPanelView .navBlockTitle {
+  font-size: 22px;
+  padding: 12px 0 6px;
+}
+.addPanelView .navBlockDescription {
+  font-size: 12px;
+  line-height: 16px;
+}
+.addPanelGroupedList {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.addPanelGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.addPanelGroupTitle {
+  font-size: 15px;
+  color: #777;
+  margin: 0;
+  font-family: var(--english-serif-font-family);
+  font-weight: 400;
+}
+.addPanelChapters {
+  gap: 18px;
+}
+.addPanelChapterHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  text-align: left;
+}
+.addPanelChapterTitle {
+  font-size: 14px;
+  font-weight: 500;
+  color: #8a8a8a;
+}
+.addPanelChapterGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 10px;
+}
+.addPanelChapterTile {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 0;
+  border: 1px solid #f1f1f1;
+  background: #f1f1f1;
+  color: #6b6b6b;
+  font-weight: 600;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.1s ease;
+}
+.addPanelChapterTile:hover {
+  background: #e6e6e6;
+  border-color: #e6e6e6;
+}
+.addPanelChapterTile:active {
+  transform: scale(0.98);
+}
+.addPanelChapterTile:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+body.dark .addPanelView .navBlock {
+  border-top-color: var(--black-line, #2a2a2a);
+}
+body.dark .addPanelView .navBlockTitle {
+  color: #f1f1f1;
+}
+body.dark .addPanelView .navBlockDescription {
+  color: #a0a0a0;
+}
+body.dark .addPanelContextTitle {
+  color: #f1f1f1;
+}
+body.dark .addPanelContextSubtitle {
+  color: #7a7a7a;
+}
+body.dark .addPanelGroupTitle {
+  color: #a0a0a0;
+}
+body.dark .addPanelChapterTitle {
+  color: #9a9a9a;
+}
+body.dark .addPanelChapterTile {
+  background: #f1f1f1;
+  border-color: #f1f1f1;
+  color: #6b6b6b;
+}
+body.dark .addPanelChapterTile:hover {
+  background: #e6e6e6;
+  border-color: #e6e6e6;
+}
+.connectionsPanel.highlightDetailPanel .texts {
+  padding: 0 24px 80px;
+}
+.connectionsPanel.highlightDetailPanel .texts .contentInner {
+  max-width: 100%;
+  width: 100%;
+  margin: 0;
+}
+.connectionsPanel.highlightCreatePanel .texts {
+  padding: 24px 24px 0;
+  display: flex;
+  flex-direction: column;
+}
+.connectionsPanel.highlightCreatePanel .texts .contentInner {
+  max-width: 660px;
+  margin: 0 auto;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.connectionsPanel.highlightCreatePanel .highlightStyleFormInline {
+  position: relative;
+  flex: 1;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.connectionsPanel.highlightCreatePanel .highlightStyleFormInlineBody {
+  flex: 1 1 auto;
+  padding-bottom: 96px;
+}
+.connectionsPanel.highlightCreatePanel .highlightStyleFormInlineActions {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  width: 100%;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+  z-index: 3;
+  background-color: transparent;
+  border-top: none;
+  padding: 12px 0 16px;
+  box-shadow: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+body.dark .connectionsPanel.highlightCreatePanel .highlightStyleFormInlineActions {
+  background-color: var(--black-bg, #333331);
+  border-top-color: var(--black-line, #2f2f2f);
+  box-shadow: none;
+}
+body.dark
+  .connectionsPanel.highlightCreatePanel
+  .highlightStyleFormInlineActions
+  .MuiButton-contained {
+  background-color: #ffffff;
+  color: #111111;
+}
+body.dark
+  .connectionsPanel.highlightCreatePanel
+  .highlightStyleFormInlineActions
+  .MuiButton-contained:hover {
+  background-color: #f0f0f0;
+}
+body.dark .connectionsPanel.highlightCreatePanel .highlightStyleFormInlineActions .MuiButton-text {
+  background-color: var(--black-raised, #3a3a3a);
+  color: #e57373;
+}
+body.dark
+  .connectionsPanel.highlightCreatePanel
+  .highlightStyleFormInlineActions
+  .MuiButton-text:hover {
+  background-color: var(--black-control, #4a4a4a);
+}
+
+body.dark .sideHighlightsCreateButton {
+  background: var(--black-surface, #1b1b1b);
+  border-color: var(--black-line, #333);
+  color: #f1f1f1;
+}
+body.dark .sideHighlightsCreateButton:hover {
+  background: var(--black-raised, #222);
+  border-color: var(--black-line, #444);
+}
+body.dark .sideHighlightsCreateIcon {
+  background: var(--black-surface, #1f1f1f);
+  border-color: var(--black-line, #333);
+  color: #f1f1f1;
+}
+body.dark .sideHighlightStyleRow {
+  background: transparent;
+  color: #f1f1f1;
+}
+body.dark .sideHighlightStyleRow:hover {
+  background: transparent;
+}
+body.dark .sideHighlightStyleCount {
+  background: var(--black-raised, #242424);
+  color: #cfcfcf;
+}
+body.dark .sideHighlightStyleCount[data-empty='true'] {
+  color: #9aa0a6;
+  background: var(--black-surface, #1f1f1f);
+}
+body.dark .sideHighlightsEmptyState {
+  border-color: var(--black-line, #333);
+  color: #bdbdbd;
+}
+body.dark .sideHighlightsEmptyButton {
+  background: var(--black-surface, #1a1a1a);
+  border-color: var(--black-line, #444);
+  color: #f1f1f1;
+}
+body.dark .sideHighlightsEmptyButton:hover {
+  background: var(--black-raised, #222);
+}
+body.dark .sideHighlightHeader {
+  background: var(--black-bg, #333331);
+  border-bottom-color: var(--black-line, #2a2a2a);
+}
+body.dark .sideHighlightHeader::after {
+  background: var(--black-bg, #333331);
+}
+body.dark .sideHighlightEditButton {
+  color: #cfcfcf;
+}
+body.dark .sideHighlightEditButton:hover {
+  color: #ffffff;
+  background: var(--black-surface, #1f1f1f);
+}
+body.dark .highlightsSearchField {
+  background: var(--black-surface, #1b1b1b);
+  border-color: transparent;
+}
+body.dark .highlightsSearchField:focus-within {
+  border-color: #f1f1f1;
+  box-shadow: 0 0 0 2px rgba(241, 241, 241, 0.12);
+}
+body.dark .highlightsSearchInput {
+  color: #f1f1f1;
+}
+body.dark .highlightsSearchInput::placeholder {
+  color: #7a7a7a;
+}
+body.dark .highlightsSearchIcon {
+  color: #f1f1f1;
+}
+
+/* Aquinas Reader */
+.readerPanel.summa-layout .summa-section-title {
+  margin: 1.15em 0 0.45em;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  text-align: center;
+  font-family: var(--english-serif-font-family);
+  font-weight: 400;
+}
+
+.readerPanel.summa-layout .summa-question-title {
+  color: #111111;
+}
+
+.readerPanel.summa-layout .summa-article-title {
+  color: #111111;
+}
+
+.readerPanel.summa-layout .summa-section-prefix {
+  font-size: 1em;
+  color: #111111;
+  margin-bottom: 0.2em;
+}
+
+.readerPanel.summa-layout .summa-section-main {
+  font-size: 1.2em;
+  color: #9f1239;
+  font-weight: 400;
+}
+
+.readerPanel.summa-layout .segmentNumberInner {
+  color: #111111;
+  font-weight: 400;
+}
+
+.readerPanel.summa-layout .segmentText {
+  line-height: 1.64;
+}
+
+body.dark .readerPanel.summa-layout .summa-question-title {
+  color: #f3f4f6;
+}
+
+body.dark .readerPanel.summa-layout .summa-article-title {
+  color: #f3f4f6;
+}
+
+body.dark .readerPanel.summa-layout .summa-section-prefix {
+  color: #f3f4f6;
+}
+
+body.dark .readerPanel.summa-layout .summa-section-main {
+  color: #fb7185;
+}
+
+body.dark .readerPanel.summa-layout .segmentNumberInner {
+  color: #d1d5db;
+  font-weight: 400;
+}
+
+.aquinasCitationTrigger {
+  border: none;
+  background: transparent;
+  color: var(--talmud-gold);
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  line-height: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.aquinasCitationTrigger:hover {
+  color: var(--talmud-gold);
+  text-decoration: none;
+}
+
+.aquinasCitationPopover {
+  background: #ffffff;
+  border: 1px solid #d6d6d6;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.15);
+  padding: 0;
+  overflow: hidden;
+  max-width: 360px;
+  z-index: 1400;
+}
+
+.aquinasCitationPopoverHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  background: #f9f9f9;
+  padding: 10px 12px;
+}
+
+.aquinasCitationPopoverTitles {
+  min-width: 0;
+}
+
+.aquinasCitationPopoverTitle {
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 400;
+  color: #646464;
+  margin: 0;
+  font-family: var(--font-roboto), 'Helvetica Neue', 'Helvetica', sans-serif;
+}
+
+.aquinasCitationPopoverContent {
+  background: #ffffff;
+  padding: 12px;
+}
+
+.aquinasCitationPopoverSubTitle {
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 400;
+  color: #9f1239;
+  margin-bottom: 8px;
+  font-family: var(--font-roboto), 'Helvetica Neue', 'Helvetica', sans-serif;
+}
+
+.aquinasCitationPopoverBody {
+  font-size: 15px;
+  line-height: 1.45;
+  font-family: var(--font-roboto), 'Helvetica Neue', 'Helvetica', sans-serif;
+  color: #000000;
+  margin-bottom: 0;
+}
+
+.aquinasCitationPopoverBody.muted {
+  font-family: var(--font-roboto), 'Helvetica Neue', 'Helvetica', sans-serif;
+  color: #6b7280;
+}
+
+.aquinasCitationOpenButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #989898;
+  font-size: 12px;
+  font-weight: 400;
+  padding: 2px 0;
+  text-decoration: none;
+  flex-shrink: 0;
+  margin-top: 0;
+  font-family: var(--font-roboto), 'Helvetica Neue', 'Helvetica', sans-serif;
+}
+
+.aquinasCitationOpenButton:hover {
+  background: transparent;
+  color: #989898;
+}
+
+.aquinasCitationPopoverArrow {
+  fill: #ffffff;
+}
+
+body.dark .aquinasCitationTrigger {
+  color: var(--talmud-gold);
+}
+
+body.dark .aquinasCitationTrigger:hover {
+  color: var(--talmud-gold);
+  text-decoration: none;
+}
+
+body.dark .aquinasCitationPopover {
+  background: var(--black-surface, #111827);
+  border-color: var(--black-line, #394150);
+  box-shadow: 0 14px 26px rgba(2, 6, 23, 0.56);
+}
+
+body.dark .aquinasCitationPopoverHeader {
+  background: var(--black-raised, #1f2937);
+  border-bottom-color: var(--black-line, #374151);
+}
+
+body.dark .aquinasCitationPopoverTitle {
+  color: #f8fafc;
+}
+
+body.dark .aquinasCitationPopoverSubTitle {
+  color: #fb7185;
+}
+
+body.dark .aquinasCitationPopoverBody {
+  color: #dbe2f1;
+}
+
+body.dark .aquinasCitationPopoverBody.muted {
+  color: #94a3b8;
+}
+
+body.dark .aquinasCitationOpenButton {
+  background: transparent;
+  color: #9ca3af;
+}
+
+body.dark .aquinasCitationOpenButton:hover {
+  background: transparent;
+  color: #cbd5e1;
+}
+
+body.dark .aquinasCitationPopoverArrow {
+  fill: var(--black-surface, #111827);
+}
+
+.bookTocFlat {
+  padding: 4px 0 14px;
+}
+
+.bookTocFlatTabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 22px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #cccccc;
+}
+
+.bookTocFlatTabs button {
+  appearance: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: #666666;
+  margin: 0 0 -1px;
+  padding: 0 0 8px;
+  font-family: var(--english-sans-serif-font-family);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.bookTocFlatTabs button.active {
+  color: #111111;
+  border-bottom-color: #111111;
+}
+
+.bookTocTitleList {
+  display: grid;
+  gap: 8px;
+}
+
+.bookTocTitleButton {
+  width: 100%;
+  min-height: 54px;
+  border: none;
+  border-radius: 0;
+  background: #f3f3f1;
+  color: #666666;
+  padding: 12px 14px;
+  font-family: var(--english-serif-font-family);
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bookTocTitleButton:hover {
+  background: #f2f2f0;
+  color: #333333;
+}
+
+.bookTocTitleButton.active {
+  background: #e8e8e5;
+  color: #111111;
+}
+
+.bookTocTitleButton span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.bookTocNumberGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 56px);
+  gap: 8px;
+}
+
+.bookTocNumberButton {
+  width: 56px;
+  height: 56px;
+  border: none;
+  border-radius: 8px;
+  background: #f3f3f1;
+  color: #666666;
+  /* Chapter numbers are figures, not prose: the sans stack keeps the grid even
+     and the digits the same width. Chapter titles keep the serif. */
+  font-family: var(--english-sans-serif-font-family, sans-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.bookTocNumberButton:hover {
+  background: #f2f2f0;
+  color: #333333;
+}
+
+.bookTocNumberButton.active {
+  background: #e8e8e5;
+  color: #111111;
+}
+
+body.dark .bookTocFlatTabs {
+  border-bottom-color: var(--black-line, #50504d);
+}
+
+body.dark .bookTocFlatTabs button {
+  color: #b9b9b5;
+}
+
+body.dark .bookTocFlatTabs button.active {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+}
+
+body.dark .bookTocTitleButton,
+body.dark .bookTocNumberButton {
+  background: var(--black-raised, #3a3a38);
+  color: #dededb;
+}
+
+body.dark .bookTocTitleButton:hover,
+body.dark .bookTocNumberButton:hover {
+  background: var(--black-control, #444442);
+  color: #ffffff;
+}
+
+body.dark .bookTocTitleButton.active,
+body.dark .bookTocNumberButton.active {
+  background: var(--black-control, #50504d);
+  color: #ffffff;
+}
+
+.bookTocPanel {
+  display: grid;
+  gap: 22px;
+  padding: 4px 0 12px;
+}
+
+.bookTocSearch {
+  margin: 0 0 20px;
+}
+
+.bookTocSearch .highlightsSearchInput {
+  font-size: 13px;
+}
+
+.bookTocSearch .highlightsSearchField {
+  background: #f3f3f1;
+  border-color: #e2e2e1;
+  border-radius: 6px;
+}
+
+.bookTocSearch .highlightsSearchField:focus-within {
+  border-color: #666666;
+  box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.08);
+}
+
+body.dark .bookTocSearch .highlightsSearchField {
+  background: var(--black-raised, #3a3a38);
+  border-color: var(--black-line, #50504d);
+}
+
+body.dark .bookTocSearch .highlightsSearchField:focus-within {
+  border-color: #999995;
+  box-shadow: 0 0 0 2px rgba(242, 242, 240, 0.1);
+}
+
+body.dark .bookTocSearch .highlightsSearchInput::placeholder {
+  color: #b9b9b5;
+}
+
+.bookTocEmpty {
+  padding-top: 8px;
+}
+
+.bookTocItem {
+  padding: 0 0 0 12px;
+  border-left: 2px solid #ececec;
+}
+
+.bookTocItem.active {
+  background: transparent;
+  box-shadow: none;
+  border-left-color: #d64052;
+}
+
+.bookTocItemButton {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  cursor: pointer;
+  font-family: var(--english-serif-font-family);
+}
+
+.bookTocItemCode {
+  display: inline;
+  font-size: 18px;
+  font-weight: 500;
+  color: #8f2136;
+  line-height: 1.2;
+}
+
+.bookTocItemTitle {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #8f2136;
+}
+
+.bookTocItem.active .bookTocItemCode,
+.bookTocItem.active .bookTocItemTitle {
+  color: #b72239;
+}
+
+.bookTocChildren {
+  margin-top: 10px;
+  margin-left: 32px;
+  display: grid;
+  gap: 6px;
+}
+
+.bookTocChildButton {
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  padding: 2px 0;
+  text-align: left;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  cursor: pointer;
+  font-family: var(--english-serif-font-family);
+}
+
+.bookTocChildButton.active {
+  background: transparent;
+}
+
+.bookTocChildCode {
+  display: inline;
+  font-size: 14px;
+  color: #9d3648;
+  font-weight: 500;
+  line-height: 1.35;
+  min-width: 24px;
+}
+
+.bookTocChildTitle {
+  display: inline;
+  font-size: 16px;
+  color: #3a3a3a;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.bookTocChildButton:hover .bookTocChildTitle {
+  color: #8f2136;
+}
+
+body.dark .bookTocItem {
+  background: transparent;
+  border-left-color: var(--black-line, #32323a);
+}
+
+body.dark .bookTocItem.active {
+  background: transparent;
+  box-shadow: none;
+  border-left-color: #fb7185;
+}
+
+body.dark .bookTocItemCode {
+  color: #fb7185;
+}
+
+body.dark .bookTocItemTitle {
+  color: #fb7185;
+}
+
+body.dark .bookTocItem.active .bookTocItemCode,
+body.dark .bookTocItem.active .bookTocItemTitle {
+  color: #fecdd3;
+}
+
+body.dark .bookTocChildButton {
+  background: transparent;
+}
+
+body.dark .bookTocChildButton.active {
+  background: transparent;
+}
+
+body.dark .bookTocChildCode {
+  color: #fda4af;
+}
+
+body.dark .bookTocChildTitle {
+  color: #d4d4d8;
+}
+
+body.dark .bookTocChildButton.active .bookTocChildCode,
+body.dark .bookTocChildButton.active .bookTocChildTitle {
+  color: #fb7185;
+}
+
+body.dark .bookTocChildButton:hover .bookTocChildTitle {
+  color: #fecdd3;
+}
+
+[class*='cl-formFieldRow__legalAccepted'] label {
+  display: inline-flex !important;
+  align-items: center;
+  flex-wrap: nowrap !important;
+  gap: 0.25rem;
+  white-space: nowrap !important;
+}
+
+[class*='cl-formFieldRow__legalAccepted'] a {
+  display: inline !important;
+  white-space: nowrap !important;
+}
+
+/* --------------------------------------------------------------------------
+   Chapter text pages (/book/<work>/<chapter>).
+
+   The indexable, parameter-free view of a chapter: a plain document rather
+   than the reader application. Set in the body serif at a measured column,
+   because its job is to be read (and crawled), not to be operated.
+   -------------------------------------------------------------------------- */
+.chapterTextContent .chapterText {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 44px) clamp(18px, 5vw, 32px) 72px;
+  text-align: left;
+}
+.chapterTextContent .chapterTextCrumbs {
+  font-family: var(--english-sans-serif-font-family);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--theme-text-muted);
+  margin-bottom: 20px;
+}
+.chapterTextContent .chapterTextCrumbs a {
+  color: inherit;
+}
+.chapterTextContent .chapterTextHead {
+  border-bottom: 1px solid var(--theme-border);
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+}
+.chapterTextContent .chapterTextTitle {
+  font-family: var(--english-serif-font-family);
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.15;
+  font-weight: 400;
+  text-transform: none;
+  margin: 0 0 10px;
+  color: var(--theme-text);
+}
+.chapterTextContent .chapterTextSubtitle {
+  display: block;
+  font-size: 0.62em;
+  line-height: 1.3;
+  color: var(--theme-text-muted);
+  margin-top: 8px;
+}
+.chapterTextContent .chapterTextByline {
+  font-family: var(--english-sans-serif-font-family);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--theme-text-muted);
+  margin: 0 0 18px;
+}
+.chapterTextContent .chapterTextReaderLink {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--english-sans-serif-font-family);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: #132f55;
+  color: #ffffff;
+}
+.chapterTextContent .chapterTextBody p {
+  font-family: var(--english-serif-font-family);
+  font-size: 18px;
+  line-height: 1.72;
+  color: var(--theme-text);
+  margin: 0 0 20px;
+}
+.chapterTextContent .chapterTextPager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--theme-border);
+  font-family: var(--english-sans-serif-font-family);
+  font-size: 13px;
+}
+:is(body.dark, html.dark body) .chapterTextContent .chapterTextReaderLink {
+  background: #f2f2f0;
+  color: #1a1a18;
+}

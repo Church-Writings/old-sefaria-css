@@ -1,0 +1,181 @@
+/*
+ * Modified by Church Writings (churchwritings.com) from Sefaria's CSS, February 2024 to December 2026.
+ * Original: https://github.com/Sefaria/Sefaria-Project
+ * Licensed under the GNU GPL, version 3. See LICENSE.
+ */
+@font-face {
+  font-family: rashi script;
+  src: url(/static/fonts/Mekorot-Rashi.ttf);
+}
+
+@font-face {
+  font-family: taamey frank;
+  src: url(/static/fonts/Taamey-Frank/TaameyFrankCLM-Medium.ttf);
+}
+
+@font-face {
+  font-family: taamey frank;
+  src: url(/static/fonts/Taamey-Frank/TaameyFrankCLM-Bold.ttf);
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: taamey frank;
+  src: url(/static/fonts/Taamey-Frank/TaameyFrankCLM-MediumOblique.ttf);
+  font-style: italic;
+}
+
+@font-face {
+  font-family: taamey frank;
+  src: url(/static/fonts/Taamey-Frank/TaameyFrankCLM-BoldOblique.ttf);
+  font-style: italic;
+  font-weight: 700;
+}
+
+.modal {
+  display: none;
+  position: absolute;
+  text-align: center;
+  padding: 10px;
+  background-color: #eee;
+  width: auto;
+  height: auto;
+  left: auto;
+  top: auto;
+  margin: 0;
+  z-index: 100;
+  overflow: hidden;
+  line-height: 1.2;
+  border-radius: 0;
+}
+
+.toggle {
+  display: inline-block;
+  height: 30px;
+  margin: 0 6px;
+  text-align: center;
+  vertical-align: center;
+  border-radius: 8px;
+}
+
+.toggleOption {
+  display: inline-block;
+  cursor: pointer;
+  padding: 0 8px;
+  line-height: 28px;
+  border: 1px solid #aaa;
+  border-right: none;
+  letter-spacing: 1px;
+  font-size: 1px;
+  height: 32px;
+}
+
+.toggleOption img {
+  height: 26px;
+  width: 26px;
+  margin-top: 2px;
+}
+
+.toggleOption:first-child {
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+}
+
+.toggleOption:last-child {
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+  border-right: 1px solid #aaa;
+}
+
+.toggleOption:active {
+  background: #d8d8d8;
+}
+
+.toggleOption:hover {
+  background: #ccc;
+}
+
+#languageToggle {
+  display: none;
+}
+
+a {
+  color: #08c;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #005580;
+  text-decoration: underline;
+}
+
+a:focus {
+  outline: thin dotted #333;
+  outline: 5px auto -webkit-focus-ring-color;
+  outline-offset: -2px;
+}
+
+a:hover,
+a:active {
+  outline: 0;
+}
+
+.badge {
+  padding-right: 9px;
+  padding-left: 9px;
+  -webkit-border-radius: 9px;
+  -moz-border-radius: 9px;
+  border-radius: 9px;
+}
+
+.clearFix {
+  clear: both;
+}
+
+.static {
+  font-size: 16px;
+  background-color: #fbfbfa;
+}
+
+.static .inner {
+  width: 90%;
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 140px 0 100px;
+}
+
+.static .section {
+  margin-bottom: 30px;
+}
+
+.static input {
+  padding: 20px;
+  margin: 0;
+  cursor: pointer;
+  border-radius: 7px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  border: none;
+  color: #666;
+  font-size: 14px;
+  background-color: #fff;
+}
+
+.static label {
+  color: #000;
+  font-size: 16px;
+  height: 18px;
+  margin-bottom: 5px;
+  position: relative;
+  display: block;
+}
+
+.static label .sub {
+  font-size: 12px;
+  color: #999;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+
+.static label .int-en .sub {
+  margin-left: 4px;
+}

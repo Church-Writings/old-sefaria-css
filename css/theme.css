@@ -1,0 +1,1396 @@
+/*
+ * Written by Church Writings (churchwritings.com) to add dark mode on top of its modified copy of Sefaria's CSS.
+ * Original: https://github.com/Sefaria/Sefaria-Project
+ * Licensed under the GNU GPL, version 3. See LICENSE.
+ */
+/*
+ * Shared application theme tokens.
+ * The dark values intentionally match the Reader's established #333331 surface,
+ * #2d2d2b elevated surface, #444 controls, and muted gray hierarchy.
+ */
+:root {
+  --theme-bg: #ffffff;
+  --theme-surface: #ffffff;
+  --theme-surface-subtle: #fbfbfa;
+  --theme-surface-raised: #ffffff;
+  --theme-control: #ededec;
+  --theme-control-hover: #e3e3e1;
+  --theme-border: #e2e2e1;
+  --theme-border-strong: #cccccc;
+  --theme-text: #111111;
+  --theme-text-soft: #333333;
+  --theme-text-muted: #666666;
+  --theme-text-subtle: #888888;
+  --theme-accent: #18345d;
+  --theme-link: #365f9f;
+  --theme-focus: #4871bf;
+  --theme-danger: #b94a48;
+  --theme-overlay: rgba(0, 0, 0, 0.48);
+  --theme-shadow: 0 8px 30px rgba(24, 30, 40, 0.12);
+  --theme-shadow-soft: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+html.dark,
+body.dark {
+  --theme-bg: #333331;
+  --theme-surface: #333331;
+  --theme-surface-subtle: #2d2d2b;
+  --theme-surface-raised: #3a3a38;
+  --theme-control: #444442;
+  --theme-control-hover: #4c4c49;
+  --theme-border: #50504d;
+  --theme-border-strong: #666662;
+  --theme-text: #f2f2f0;
+  --theme-text-soft: #dededb;
+  --theme-text-muted: #b9b9b5;
+  --theme-text-subtle: #999995;
+  --theme-accent: #9bb6ed;
+  --theme-link: #a9c1f0;
+  --theme-focus: #8aa9e6;
+  --theme-danger: #ff9a91;
+  --theme-overlay: rgba(0, 0, 0, 0.68);
+  --theme-shadow: 0 12px 38px rgba(0, 0, 0, 0.38);
+  --theme-shadow-soft: 0 1px 3px rgba(0, 0, 0, 0.45);
+
+  /* Existing Reader variable names now resolve from the same foundation. */
+  --dark-grey: var(--theme-text-muted);
+  --medium-grey: var(--theme-text-subtle);
+  --light-grey: var(--theme-border-strong);
+  --lighter-grey: var(--theme-control);
+  --lightest-grey: var(--theme-surface-subtle);
+  --inline-link-blue: var(--theme-link);
+  --commentary-blue: var(--theme-link);
+  --selected-option: var(--theme-text);
+}
+
+/*
+ * True black, the default dark style. Soft dark is the block above, unchanged.
+ * Component styles read `var(--black-*, <soft value>)`: these names exist only
+ * here, so every fallback is exactly what Soft dark shows.
+ */
+html.dark[data-dark='black'],
+html.dark[data-dark='black'] body {
+  --black-bg: #000000;
+  --black-surface: #0c0c0d;
+  --black-raised: #141415;
+  --black-control: #1f1f21;
+  --black-line: #29292c;
+  --black-line-strong: #414145;
+  --black-ink: #f5f5f4;
+  --black-ink-muted: #b0b0ae;
+  --black-link-hover: #a9dceb;
+  --black-danger: #ff9a91;
+
+  --theme-bg: var(--black-bg);
+  --theme-surface: var(--black-bg);
+  --theme-surface-subtle: var(--black-surface);
+  --theme-surface-raised: var(--black-raised);
+  --theme-control: var(--black-control);
+  --theme-control-hover: #2b2b2e;
+  --theme-border: var(--black-line);
+  --theme-border-strong: var(--black-line-strong);
+  --theme-text: #f5f5f4;
+  --theme-text-soft: #dcdcda;
+  --theme-text-muted: #b0b0ae;
+  --theme-text-subtle: #8e8e8c;
+  --theme-overlay: rgba(0, 0, 0, 0.76);
+  /* A shadow cannot be seen on black, so a hairline marks the raised edge. */
+  --theme-shadow: 0 0 0 1px var(--black-line), 0 16px 44px rgba(0, 0, 0, 0.8);
+  --theme-shadow-soft: 0 1px 0 var(--black-line);
+}
+
+/* Appearance picker */
+.themeMenu {
+  z-index: 2000;
+  display: grid;
+  gap: 2px;
+  width: 190px;
+  padding: 6px;
+  border: 1px solid var(--theme-border);
+  border-radius: 10px;
+  background: var(--theme-surface-raised);
+  box-shadow: var(--theme-shadow);
+}
+
+.themeMenuOption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--theme-text);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.themeMenuOption:hover,
+.themeMenuOption[aria-checked='true'] {
+  background: var(--theme-control);
+}
+
+.themeMenuOption[aria-checked='true'] {
+  font-weight: 700;
+}
+
+.themeSwatch {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #8e8e8c;
+  border-radius: 50%;
+}
+
+.themeSwatch--light {
+  background: #ffffff;
+}
+
+.themeSwatch--black {
+  background: #000000;
+}
+
+.themeSwatch--soft {
+  background: #333331;
+}
+
+html,
+body {
+  background: var(--theme-bg);
+  color: var(--theme-text);
+}
+
+body,
+.headerInner,
+.readerPanel,
+.readerNavMenu,
+.mobileNavMenu,
+#footer,
+.static {
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+*::selection {
+  background: color-mix(in srgb, var(--theme-focus) 35%, transparent);
+}
+
+body.user-is-tabbing :focus-visible,
+body :where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--theme-focus);
+  outline-offset: 2px;
+}
+
+/* Header and premium theme control */
+.headerInner {
+  background: var(--theme-surface);
+  border-color: var(--theme-border);
+}
+
+.headerInner.boxShadow {
+  box-shadow: var(--theme-shadow-soft);
+}
+
+.header .NavigationMenuTrigger,
+.header .NavigationMenuLink,
+.header .menuButton,
+.header .textLink,
+.header .my-profile,
+.header .readerNavMenuSearchButton {
+  color: #000000;
+}
+
+:is(body.dark, html.dark body)
+  .header
+  :where(
+    .NavigationMenuTrigger,
+    .NavigationMenuLink,
+    .menuButton,
+    .textLink,
+    .my-profile,
+    .readerNavMenuSearchButton
+  ) {
+  color: #ffffff !important;
+}
+
+:is(body.dark, html.dark body) .header .readerNavMenuSearchButton img {
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+}
+
+.header .searchBox {
+  background: var(--theme-control);
+}
+
+.header .searchBox input,
+.header .search {
+  color: var(--theme-text);
+}
+
+.header .searchBox input::placeholder {
+  color: var(--theme-text-subtle);
+}
+
+/* Let the desktop search use available header space when the reader engages
+   it. The right-side controls stay fixed, so the extra width opens leftward. */
+.headerDesktop .mobileSearchBox {
+  width: 175px;
+  transition: width 180ms ease;
+}
+
+.headerDesktop .mobileSearchBox > .searchBox {
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .headerDesktop .mobileSearchBox:focus-within {
+    width: 225px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headerDesktop .mobileSearchBox {
+    transition: none;
+  }
+}
+
+.header .authButtonPrimary {
+  background: #18345d;
+  border-color: #18345d;
+  color: #ffffff;
+}
+
+:is(body.dark, html.dark body) .header .authButtonPrimary {
+  background: #f2f2f0;
+  border-color: #f2f2f0;
+  color: #242422;
+}
+
+:is(body.dark, html.dark body) .header .authButtonPrimary:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
+.themeToggle {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: #000000;
+  cursor: pointer;
+  line-height: 1;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.themeToggle:hover {
+  background: var(--theme-control);
+  color: var(--theme-text);
+}
+
+.themeToggle:active {
+  background: var(--theme-control-hover);
+}
+
+.themeToggleIcon {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  color: inherit;
+}
+
+.themeToggleIcon svg {
+  width: 18px;
+  height: 18px;
+}
+
+:is(body.dark, html.dark body) .themeToggle {
+  color: #ffffff;
+}
+
+/* Legacy declarations retained below this point used to render the larger
+   two-icon pill. They are intentionally neutralized by the compact control. */
+/*
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  margin: 0;
+  padding: 3px 9px 3px 4px;
+  border: 1px solid var(--theme-border);
+  border-radius: 999px;
+  background: var(--theme-surface-subtle);
+  color: var(--theme-text-muted);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+body.dark .themeToggle {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.themeToggle:hover {
+  background: var(--theme-control);
+  border-color: var(--theme-border-strong);
+  box-shadow: 0 4px 13px rgba(0, 0, 0, 0.12);
+}
+
+.themeToggle:active {
+  transform: translateY(1px);
+}
+
+.themeToggleTrack {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 22px);
+  align-items: center;
+  width: 44px;
+  height: 26px;
+  overflow: hidden;
+  border: 1px solid var(--theme-border);
+  border-radius: 999px;
+  background: var(--theme-control);
+}
+
+.themeToggleIcon {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  color: var(--theme-text-subtle);
+  transition: color 160ms ease;
+}
+
+.themeToggleIcon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.themeToggleThumb {
+  position: absolute;
+  z-index: 1;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.22);
+  transition: transform 180ms cubic-bezier(0.2, 0.75, 0.3, 1);
+}
+
+.themeToggleSun {
+  color: #a56500;
+}
+
+.themeToggle[aria-pressed='true'] .themeToggleThumb {
+  transform: translateX(20px);
+  background: #24272e;
+}
+
+.themeToggle[aria-pressed='true'] .themeToggleMoon {
+  color: #dce7ff;
+}
+
+.themeToggle--compact {
+  width: 34px;
+  padding: 3px;
+  overflow: hidden;
+}
+
+.themeToggle--compact .themeToggleTrack {
+  flex: none;
+}
+*/
+
+.mobileThemeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  padding: 0 15px;
+  border-bottom: 1px solid var(--theme-border);
+  color: var(--theme-text-muted);
+}
+
+.mobileThemeLabel {
+  font-size: 16px;
+}
+
+.mobileNavMenu,
+.mobileNavMenu .mobileAccountLinks {
+  background: var(--theme-surface);
+  color: var(--theme-text);
+}
+
+.mobileNavMenu a,
+.mobileNavMenu .mobileMenuButton,
+.mobileNavMenu .mobileAccountRow {
+  color: var(--theme-text-muted);
+  border-color: var(--theme-border);
+}
+
+.mobileNavMenu a:hover,
+.mobileNavMenu .mobileMenuButton:hover {
+  background: var(--theme-surface-subtle);
+  color: var(--theme-text);
+}
+
+/*
+ * The header's search affordance at phone widths.
+ *
+ * The inline field does not fit beside the logo, theme toggle and menu button,
+ * so below 600px it is replaced by an icon that opens the drawer with its
+ * search field focused. Previously the field was simply hidden and nothing
+ * took its place, which left a phone with no way to search at all — the drawer
+ * had no search entry either.
+ */
+.mobileSearchButton {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .headerMobile .mobileSearchBox {
+    display: none;
+  }
+
+  /* Geometry, colour and icon size all taken from .themeToggle, which sits
+     immediately beside it — the two read as one pair of controls. */
+  .headerMobile .mobileSearchButton {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    padding: 0;
+    margin: 0;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    color: #000000;
+    cursor: pointer;
+    line-height: 1;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .headerMobile .mobileSearchButton:hover {
+    background: var(--theme-control);
+    color: var(--theme-text);
+  }
+
+  .headerMobile .mobileSearchButton:active {
+    background: var(--theme-control-hover);
+  }
+
+  .mobileHeaderThemeToggle {
+    margin-inline-end: 8px;
+  }
+}
+
+.mobileSearchButtonIcon {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  color: inherit;
+}
+
+.mobileSearchButtonIcon svg {
+  width: 18px;
+  height: 18px;
+}
+
+:is(body.dark, html.dark body) .headerMobile .mobileSearchButton {
+  color: #ffffff;
+}
+
+/*
+ * The menu button: three bars that fold into a close mark.
+ *
+ * Drawn rather than swapped between two icons — a glyph that cuts to another
+ * glyph reads as a state change happening to the page, where a fold reads as
+ * the control itself turning. The middle bar leaves first and returns last, so
+ * the two halves never appear to pass through it.
+ *
+ * Sized to match .themeToggle and .mobileSearchButton beside it: an 18px mark
+ * in a 32px target.
+ */
+.header .menuGlyphButton {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.header .menuGlyphButton:hover {
+  background: var(--theme-control);
+}
+
+.menuGlyph {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 14px;
+}
+
+.menuGlyph span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  border-radius: 1px;
+  /* currentColor, so the bars inherit the same ink the icons beside them use
+     in both themes rather than carrying their own colour. */
+  background: currentColor;
+  transition:
+    transform 280ms cubic-bezier(0.2, 0.7, 0.3, 1),
+    opacity 160ms ease;
+}
+
+.menuGlyph span:nth-child(1) {
+  top: 0;
+}
+
+.menuGlyph span:nth-child(2) {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.menuGlyph span:nth-child(3) {
+  bottom: 0;
+}
+
+/* Both outer bars travel to the centre line, then cross. */
+.header .menuGlyphButton.isOpen .menuGlyph span:nth-child(1) {
+  transform: translateY(6.25px) rotate(45deg);
+}
+
+.header .menuGlyphButton.isOpen .menuGlyph span:nth-child(3) {
+  transform: translateY(-6.25px) rotate(-45deg);
+}
+
+/* Out quickly and without waiting, so it is gone before the cross forms. */
+.header .menuGlyphButton.isOpen .menuGlyph span:nth-child(2) {
+  opacity: 0;
+  transform: translateY(-50%) scaleX(0.4);
+  transition:
+    transform 200ms cubic-bezier(0.2, 0.7, 0.3, 1),
+    opacity 120ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menuGlyph span {
+    transition: none;
+  }
+}
+
+/* The drawer's search field — the desktop pill enlarged for a touch target. */
+.mobileSearchRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  margin: 12px 15px;
+  padding: 0 10px;
+  border-radius: 250px;
+  background: var(--theme-control);
+}
+
+.mobileSearchRow:focus-within {
+  box-shadow: 0 0 0 2px var(--theme-focus);
+}
+
+.mobileSearchInput {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--theme-text);
+  line-height: 1.4;
+}
+
+.mobileSearchInput::placeholder {
+  color: var(--theme-text-subtle);
+}
+
+.mobileSearchInput:focus {
+  outline: none;
+}
+
+.mobileSearchSubmit {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.mobileSearchSubmit:active {
+  background: var(--theme-control-hover);
+}
+
+.mobileSearchSubmit svg {
+  width: 18px;
+  height: 18px;
+  color: var(--theme-text-muted);
+}
+
+/*
+ * How the header gives up space, widest first:
+ *
+ *   1360px and up    every link in the row
+ *   1120 - 1359px    About Us, My Highlights and Contact Us move into More
+ *   1024 - 1119px    Research moves into More as well
+ *   601 - 1023px     logo, search, account and a menu button; links in a side panel
+ *   600px and below  the same with search as an icon and a full-width drawer
+ *
+ * Labels never wrap: a link that does not fit belongs in More.
+ */
+.header .NavigationMenuTrigger,
+.header .NavigationMenuLink {
+  white-space: nowrap;
+}
+
+.header .home {
+  flex: none;
+}
+
+.headerNavMore,
+.headerMoreResearch {
+  display: none;
+}
+
+@media (max-width: 1359px) {
+  .header .headerNavWide {
+    display: none;
+  }
+
+  .headerNavMore {
+    display: block;
+  }
+
+  /* Uses the space the links gave back. Written as a fixed width per viewport
+     so the field does not resize when the account controls arrive. */
+  .headerDesktop .mobileSearchBox,
+  .headerDesktop .mobileSearchBox:focus-within {
+    width: clamp(180px, calc(100vw - 920px), 280px);
+  }
+}
+
+@media (max-width: 1119px) {
+  .headerNavResearch {
+    display: none;
+  }
+
+  .headerMoreResearch {
+    display: block;
+  }
+}
+
+/* The menu panel opens under Library by default; More sits at the other end. */
+.ViewportPosition.alignEnd {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.headerMoreList {
+  width: 200px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+}
+
+.headerMoreLink {
+  display: block;
+  padding: 11px 12px;
+  border-radius: 4px;
+  color: var(--theme-text);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.headerMoreLink:hover {
+  background: var(--theme-control);
+  text-decoration: none;
+}
+
+.mobileHeaderAuth,
+.mobileMenuBackdrop {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  /* The open drawer carries its own search field and Appearance row. */
+  .headerMobile .menuOpen :is(.mobileSearchButton, .mobileHeaderThemeToggle) {
+    display: none;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 1023px) {
+  .headerMobile .mobileHeaderEnd {
+    flex: 1;
+    gap: 10px;
+  }
+
+  .headerMobile .mobileSearchBox {
+    flex: 0 1 320px;
+    margin-right: 0;
+  }
+
+  .headerMobile .mobileSearchBox > .searchBox {
+    width: 100%;
+  }
+
+  /* Both already stand in the header at these widths. */
+  .mobileNavMenu :is(.mobileSearchRow, .mobileThemeRow) {
+    display: none;
+  }
+
+  .mobileNavMenu {
+    left: auto;
+    right: 0;
+    width: 340px;
+    border-left: 1px solid var(--theme-border);
+    box-shadow: var(--theme-shadow);
+    overflow-y: auto;
+  }
+
+  .mobileMenuBackdrop {
+    display: block;
+    position: fixed;
+    inset: 60px 0 0;
+    z-index: 999;
+    background: var(--theme-overlay);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .mobileHeaderAuth {
+    display: block;
+  }
+
+  .mobileNavMenu :is(.mobileMenuButton, .mobileAccountRow) {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .headerMobile .home img {
+    width: 112px;
+  }
+}
+
+/* Navigation menus and shared application surfaces */
+.NavigationMenuViewport,
+.Arrow {
+  background: var(--theme-surface-raised);
+  border-color: var(--theme-border);
+}
+
+.NavigationMenuTrigger:hover,
+.NavigationMenuLink:hover,
+.ListItemLink:hover {
+  background: var(--theme-control);
+}
+
+.ListItemHeading {
+  color: var(--theme-text);
+}
+
+.ListItemText {
+  color: var(--theme-text-muted);
+}
+
+body.dark
+  :where(
+    #s2,
+    #readerAppWrap,
+    .readerApp,
+    .readerPanel,
+    .readerNavMenu,
+    .readerNavCategoryMenu,
+    .content,
+    .contentInner,
+    #panelWrapBox,
+    #staticContentWrapper,
+    #content,
+    #visualizationsPage,
+    .static
+  ) {
+  background-color: var(--theme-bg);
+  color: var(--theme-text);
+}
+
+/* Keep adjacent Reader panels distinct without a bright seam in dark mode. */
+:is(body.dark, html.dark body) .readerPanelBox + .readerPanelBox {
+  border-left-color: var(--theme-border);
+}
+
+body.dark :where(.navSidebar, .topicPanel .sideColumn) {
+  background-color: var(--theme-surface-subtle);
+  border-top-color: var(--theme-surface-subtle);
+  border-bottom-color: var(--theme-surface-subtle);
+}
+
+body.dark
+  :where(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .featureTitle .int-en,
+    .featureTitle .int-he,
+    .pageTitle .int-en,
+    .pageTitle .int-he,
+    .systemText .int-en,
+    .systemText .int-he,
+    .contentText .int-en,
+    .contentText .int-he,
+    .readerNavCategoryMenu h1,
+    .readerPanel .readerNavTop h2,
+    .searchContent h1,
+    .bookPage .tocTitle,
+    .schema-node-title,
+    .navBlockTitle,
+    a.navBlockTitle,
+    .aboutTextMetadata .aboutTextComposedText,
+    .aboutTextMetadata .aboutTextAuthorText
+  ) {
+  color: var(--theme-text);
+}
+
+body.dark
+  :where(
+    p,
+    .chapterText .int-en,
+    .chapterText .int-he,
+    .sectionTitleText .int-en,
+    .sectionTitleText .int-he,
+    .navBlockDescription,
+    .categoryDescription,
+    .sidebarDescription,
+    .navSidebarModule,
+    .searchResultCount,
+    .snippet,
+    .version,
+    .bookPage .tocDetails,
+    .dedication
+  ) {
+  color: var(--theme-text-muted);
+}
+
+body.dark :where(.textsPageLink, .navSidebarLink a, .readerNavCategories a) {
+  color: var(--theme-text);
+}
+
+body.dark a:not(.button):not(.authButton):hover {
+  color: var(--theme-link);
+}
+
+body.dark
+  :where(
+    .navBlock,
+    .gridBoxRow,
+    .readerNavTop,
+    .searchContent .searchTopMatter,
+    .searchContent .searchResultList #searchTopics,
+    hr
+  ) {
+  border-color: var(--theme-border);
+}
+
+body.dark
+  :where(
+    .blockLink,
+    .readerNavMenu .resourcesLink,
+    .readerNavMenu .blockLink,
+    .readerNavMenu .catLink,
+    .readerNavMenu .navButton,
+    .bookPage .refLink,
+    .textTableOfContents .sectionLink,
+    .navSidebarModule.wide,
+    .readerNavMenu .dedication
+  ) {
+  background-color: var(--theme-surface-raised);
+  border-color: var(--theme-border);
+  color: var(--theme-text);
+  box-shadow: var(--theme-shadow-soft);
+}
+
+body.dark :where(.blockLink, .navButton, .resourcesLink):active {
+  background-color: var(--theme-control-hover);
+}
+
+body.dark #footer {
+  background: var(--theme-surface-subtle);
+  border-color: var(--theme-border);
+  color: var(--theme-text-subtle);
+}
+
+body.dark #footer .section .header,
+body.dark #footer a {
+  color: var(--theme-text-muted);
+}
+
+body.dark #footer a:hover {
+  color: var(--theme-link);
+}
+
+/* Native controls, forms, state feedback, and legacy dropdowns */
+body.dark :where(input, select, textarea) {
+  color: var(--theme-text);
+  background-color: var(--theme-surface-raised);
+  border-color: var(--theme-border-strong);
+  caret-color: var(--theme-text);
+}
+
+body.dark :where(input, textarea)::placeholder {
+  color: var(--theme-text-subtle);
+  opacity: 1;
+}
+
+body.dark :where(input, select, textarea):disabled {
+  color: var(--theme-text-subtle);
+  background: var(--theme-surface-subtle);
+  opacity: 0.72;
+}
+
+body.dark :where(input, select, textarea):focus {
+  border-color: var(--theme-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-focus) 22%, transparent);
+}
+
+body.dark :where(.dropdownMain, .dropdownListBox, .dropdownList, .dropdownOption) {
+  color: var(--theme-text);
+  background: var(--theme-surface-raised);
+  border-color: var(--theme-border);
+}
+
+body.dark .dropdownOption:hover {
+  background: var(--theme-control);
+}
+
+body.dark :where(.loadingMessage, .sideHighlightsNotice, .savedHistoryMessage) {
+  color: var(--theme-text-muted);
+}
+
+body.dark :where(.alert, .error, [role='alert']) {
+  color: var(--theme-danger);
+}
+
+body.dark [role='dialog'] {
+  color: var(--theme-text) !important;
+  background: var(--theme-surface-raised) !important;
+  border-color: var(--theme-border) !important;
+  box-shadow: var(--theme-shadow) !important;
+}
+
+body.dark [role='dialog'] :where(p, label > span) {
+  color: var(--theme-text-muted) !important;
+}
+
+body.dark [role='dialog'] :where(input, textarea, select) {
+  color: var(--theme-text) !important;
+  background: var(--theme-surface) !important;
+  border-color: var(--theme-border-strong) !important;
+}
+
+/* MUI components, including portals used by search, highlights, and dialogs. */
+body.dark
+  :where(
+    .MuiPaper-root,
+    .MuiDialog-paper,
+    .MuiPopover-paper,
+    .MuiMenu-paper,
+    .MuiDrawer-paper,
+    .MuiCard-root
+  ) {
+  color: var(--theme-text);
+  background-color: var(--theme-surface-raised);
+  background-image: none;
+  border-color: var(--theme-border);
+}
+
+/* Soft dark only: it outranks the colour a component asks for, which in True
+   black would flatten muted labels and the reader's own highlight colours. */
+:where(html:not([data-dark='black']))
+  body.dark
+  :where(.MuiTypography-root, .MuiSvgIcon-root, .MuiFormLabel-root) {
+  color: inherit;
+}
+
+body.dark :where(.MuiDivider-root, .MuiOutlinedInput-notchedOutline) {
+  border-color: var(--theme-border);
+}
+
+body.dark :where(.MuiInputBase-root, .MuiOutlinedInput-root) {
+  color: var(--theme-text);
+  background-color: var(--theme-surface-raised);
+}
+
+body.dark :where(.MuiMenuItem-root, .MuiListItemButton-root):hover {
+  background-color: var(--theme-control);
+}
+
+body.dark :where(.MuiButton-outlined, .MuiChip-outlined) {
+  color: var(--theme-text);
+  border-color: var(--theme-border-strong);
+}
+
+body.dark .MuiButton-outlined:hover {
+  border-color: var(--theme-focus);
+  background-color: color-mix(in srgb, var(--theme-focus) 10%, transparent);
+}
+
+body.dark :where(.MuiButton-contained, .MuiChip-filled) {
+  color: #161a21;
+}
+
+body.dark .Mui-disabled {
+  color: var(--theme-text-subtle) !important;
+  border-color: var(--theme-border) !important;
+}
+
+/* Clerk account/sign-in surfaces are portalled outside the app tree. */
+body.dark :where(.cl-modalBackdrop) {
+  background: var(--theme-overlay);
+}
+
+body.dark :where(.cl-card, .cl-modalContent, .cl-userButtonPopoverCard) {
+  color: var(--theme-text);
+  background: var(--theme-surface-raised);
+  border-color: var(--theme-border);
+  box-shadow: var(--theme-shadow);
+}
+
+body.dark :where(.cl-headerTitle, .cl-formFieldLabel, .cl-userPreviewMainIdentifier) {
+  color: var(--theme-text);
+}
+
+body.dark :where(.cl-headerSubtitle, .cl-footerActionText, .cl-userPreviewSecondaryIdentifier) {
+  color: var(--theme-text-muted);
+}
+
+body.dark :where(.cl-formFieldInput, .cl-socialButtonsBlockButton) {
+  color: var(--theme-text);
+  background: var(--theme-surface);
+  border-color: var(--theme-border-strong);
+}
+
+/* Static About/Privacy pages previously used inline light-only colors. */
+body.dark :where(#visualizationsPage, .static)[style] {
+  background: var(--theme-bg) !important;
+}
+
+body.dark :where(#visualizationsPage, .static) .MuiTypography-root {
+  color: var(--theme-text-muted);
+}
+
+body.dark :where(#visualizationsPage, .static) :where(h1, h2, h3, h4).MuiTypography-root {
+  color: var(--theme-accent);
+}
+
+/* Search and highlight screens have some local presentation colors; semantic
+   overrides keep all interactive states coherent without changing data colors. */
+body.dark .searchContent :where(.MuiChip-root, .MuiButton-outlined) {
+  color: var(--theme-text);
+  background: var(--theme-surface-raised);
+  border-color: var(--theme-border);
+}
+
+body.dark .searchContent :where(.MuiChip-root, .MuiButton-outlined):hover {
+  background: var(--theme-control);
+}
+
+body.dark :where(.highlightStyleFormInline, .sideHighlightsBlock) {
+  color: var(--theme-text);
+}
+
+/* Book and author surfaces */
+:is(body.dark, html.dark body) .categoryStickyControls,
+:is(body.dark, html.dark body) .categoryStickyControls::before,
+:is(body.dark, html.dark body) .bibleBookStickyControls,
+:is(body.dark, html.dark body) .bibleBookStickyControls::before {
+  background: var(--theme-bg);
+  border-color: var(--theme-border);
+}
+
+:is(body.dark, html.dark body) .categoryStickyTitle :where(h1, h2, .contentSpan),
+:is(body.dark, html.dark body) .bibleBookStickyTitle {
+  color: var(--theme-text);
+}
+
+:is(body.dark, html.dark body) :is(.categorySearch, .bookChapterSearch) .highlightsSearchField {
+  background: var(--theme-surface-raised);
+  border: 1px solid var(--theme-border);
+  color: var(--theme-text-muted);
+}
+
+:is(body.dark, html.dark body) :is(.categorySearch, .bookChapterSearch) .highlightsSearchInput {
+  color: var(--theme-text);
+  background: transparent;
+}
+
+:is(body.dark, html.dark body) :is(.categorySearch, .bookChapterSearch) .highlightsSearchIcon {
+  color: var(--theme-text-muted);
+}
+
+/* The same hairline bar, inverted: a dark thumb vanishes on a dark list. */
+:is(body.dark, html.dark body) .fullBookPage .tocContent {
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+:is(body.dark, html.dark body) .fullBookPage .tocContent:hover {
+  scrollbar-color: rgba(255, 255, 255, 0.34) transparent;
+}
+:is(body.dark, html.dark body) .fullBookPage .tocContent::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+:is(body.dark, html.dark body) .fullBookPage .tocContent:hover::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.34);
+}
+
+:is(body.dark, html.dark body) .bookChapterSearchEmpty {
+  color: var(--theme-text-muted);
+}
+
+:is(body.dark, html.dark body) .bookPage .tab-view.largeTabs .tab-list {
+  border-color: var(--theme-border);
+}
+
+:is(body.dark, html.dark body) .bookPage .tab-view .tab-list .tab,
+:is(body.dark, html.dark body) .bookPage .tab-list :not(.active) .tab {
+  color: var(--theme-text-muted);
+}
+
+:is(body.dark, html.dark body) .bookPage .tab-view .tab-list .active .tab {
+  color: var(--theme-text);
+  border-color: #ffffff;
+}
+
+:is(body.dark, html.dark body) .bookPage .redButton {
+  color: #242422 !important;
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+:is(body.dark, html.dark body) .bookPage .redButton:hover {
+  color: #111111 !important;
+  background: #f2f2f0 !important;
+  border-color: #f2f2f0 !important;
+}
+
+:is(body.dark, html.dark body) .bookPage .textTableOfContents .sectionLink {
+  min-width: 44px;
+  height: 44px;
+  margin: 4px;
+  line-height: 42px;
+  color: var(--theme-text);
+  background: var(--theme-surface-raised);
+  border: 1px solid var(--theme-border);
+  border-radius: 4px;
+  box-shadow: none;
+  font-weight: 500;
+}
+
+:is(body.dark, html.dark body) .bookPage .textTableOfContents .sectionLink:hover {
+  color: #ffffff;
+  background: var(--theme-control-hover);
+  border-color: var(--theme-border-strong);
+  text-decoration: none;
+}
+
+:is(body.dark, html.dark body) .bookPage .textTableOfContents .sectionLink:focus-visible {
+  border-color: var(--theme-focus);
+}
+
+:is(body.dark, html.dark body) .bookPage .textTableOfContents .chapterTitleLink {
+  width: 100%;
+  height: auto;
+  min-height: 50px;
+  margin: 0;
+  line-height: 1.35;
+  text-align: left;
+  white-space: normal;
+  border: none;
+  border-radius: 0;
+}
+
+:is(body.dark, html.dark body) .bibleBookChapterTile {
+  color: var(--theme-text);
+  background: var(--theme-surface-raised);
+  border: 1px solid var(--theme-border);
+}
+
+:is(body.dark, html.dark body) .bibleBookChapterTile:hover {
+  color: #ffffff;
+  background: var(--theme-control-hover);
+}
+
+:is(body.dark, html.dark body) .bibleBookAccordionTitle {
+  color: var(--theme-text);
+}
+
+:is(body.dark, html.dark body) .bibleBookAccordionItem {
+  border-color: var(--theme-border);
+}
+
+/* Dictionary topic surfaces */
+:is(body.dark, html.dark body) .dictionaryTopicContent :where(h1, h2) {
+  color: #ffffff !important;
+}
+
+/* About page headings stay neutral in dark mode. */
+:is(body.dark, html.dark body) .aboutPage :where(h1, h2, h3, h4).MuiTypography-root {
+  color: #ffffff !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .headerInner,
+  .readerPanel,
+  .readerNavMenu,
+  .mobileNavMenu,
+  #footer,
+  .themeToggle,
+  .themeToggleThumb {
+    transition: none;
+  }
+}
+
+/* Colours written for a light page that would sink into true black. */
+html.dark[data-dark='black'] body {
+  --tanakh-teal: #5cb3c6;
+}
+
+html.dark[data-dark='black'] :is(.bookHubAuthor a, .rct-text, .rct-title) {
+  color: var(--theme-text);
+}
+
+html.dark[data-dark='black'] .MuiSwitch-track {
+  background-color: #6b6b6e;
+}
+
+html.dark[data-dark='black']
+  :is(.cl-footerActionLink, .cl-formFieldAction, .cl-card a, .cl-card [class*='cl-internal'] a) {
+  color: var(--theme-link);
+}
+
+html.dark[data-dark='black'] .cl-card .cl-formButtonPrimary {
+  background: #f5f5f4;
+  color: #111111;
+}
+
+html.dark[data-dark='black'] :is(.cl-footer, .cl-footerAction) {
+  background: var(--theme-surface-raised);
+}
+
+html.dark[data-dark='black']
+  .cl-card
+  :is(.cl-formFieldHintText, .cl-formFieldCheckboxLabel, .cl-formFieldLabelRow span, label span) {
+  color: var(--theme-text-muted);
+}
+
+/* The Apple mark is drawn in black. */
+html.dark[data-dark='black'] [class*='cl-socialButtonsProviderIcon__apple'] {
+  filter: invert(1);
+}
+
+html.dark[data-dark='black']
+  :is(.cl-formFieldInput, .cl-socialButtonsBlockButton, .cl-socialButtonsIconButton) {
+  border: 1px solid var(--theme-border-strong);
+}
+
+/* The field already sits in a pill; its own fill showed as a second box. */
+html.dark[data-dark='black'] body .mobileSearchInput {
+  background: transparent;
+}
+
+/* The tint on the words marks a selected verse; a grey row behind it is noise. */
+html.dark[data-dark='black'] .bibleReader .segment:is(:focus, :active, .highlight),
+html.dark[data-dark='black'] .basetext .segment:is(:focus, :active, .highlight) {
+  background-color: transparent;
+}
+
+/* The account form sits straight on the page instead of in a grey column. */
+html.dark[data-dark='black'] body .authFormSide {
+  background: var(--black-bg);
+}
+
+html.dark[data-dark='black'] :is(.cl-signIn-root, .cl-signUp-root) .cl-cardBox {
+  border: 1px solid var(--black-line);
+}
+
+/* Clerk's wordmark and the site mark above the form are drawn for white. */
+html.dark[data-dark='black'] :is(.cl-footer, .cl-userButtonPopoverFooter) svg {
+  color: var(--theme-text-muted);
+}
+
+html.dark[data-dark='black'] .cl-logoImage {
+  filter: brightness(0) invert(1);
+}
+
+/* Fields inside a pill or an outlined box: the box is the fill. */
+html.dark[data-dark='black'] body .highlightsSearchInput,
+html.dark[data-dark='black'] body [role='dialog'] .versionPickerSearch input,
+html.dark[data-dark='black'] body [role='dialog'] input.versionPickerSearch,
+html.dark[data-dark='black'] body [role='dialog'] .MuiInputBase-input {
+  background: transparent !important;
+}
+
+html.dark[data-dark='black'] body [role='dialog'] .MuiInputBase-root {
+  background: var(--black-bg);
+}
+
+/* The tab overview fills the screen, so it is a page rather than a dialog. */
+html.dark[data-dark='black'] body .mobileReaderTabsOverview {
+  background: var(--black-bg) !important;
+  box-shadow: none !important;
+}
